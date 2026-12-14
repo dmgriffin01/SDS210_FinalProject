@@ -13,11 +13,6 @@ bibliography: proj_refs.bib
 ![Bechdel Test Graphic](bechdel_test_graphic.png)
 
 # Introduction
-
-*Introduction: an overview of your project. In a few paragraphs, you should explain clearly and precisely what your research question is, why it is interesting, and what contribution you have made towards answering that question. You should give an overview of the specifics of your model, but not the full details. Most readers never make it past the introduction, so this is your chance to hook the reader, and is in many ways the most important part of the paper!*
-
-
-
 The Bechdel test was first introduced in "The Rule" which was one of Alison Bechdel's *Dykes to Watch out for* comic series strips. It has since become a staple of conversations around films, tv-shows, and other types of media. The original comic strip was conceptualized by both Alison Bechdel and Liz Walace.
 
 
