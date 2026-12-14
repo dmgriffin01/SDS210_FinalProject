@@ -1,0 +1,99 @@
+---
+title: "Movies and the Bechdel Test"
+author: "Dahlia G. and Ruthie H."
+format:
+  html:
+    embed-resources: true
+---
+
+![Bechdel Test Graphic](bechdel_test_graphic.png)
+
+# Introduction 
+*Introduction: an overview of your project. In a few paragraphs, you should explain clearly and precisely what your research question is, why it is interesting, and what contribution you have made towards answering that question. You should give an overview of the specifics of your model, but not the full details. Most readers never make it past the introduction, so this is your chance to hook the reader, and is in many ways the most important part of the paper!*
+
+**I'd love for you to do the introduction, because I'm so unfamiliar with the Bechdel Test.**
+
+Eg. Alison Bechdel and Liz Wallace developed the Bechdel Test because... The Bechdel Test follows 3 rules... The Bechdel Test is a measurement of... 
+
+These data were retrieved from the ["fivethirtyeight" Github repository](https://github.com/fivethirtyeight/data/blob/master/bechdel/movies.csv). This data is a collection of movies and variables, specifically regarding the Bechdel Test, used in the 2015 article ["The Dollar-And-Cents Case Against Hollywood's Exclusion of Women"](https://fivethirtyeight.com/features/the-dollar-and-cents-case-against-hollywoods-exclusion-of-women/) by Walt Hickey[^1]. Included in this data set is a selection of movies released between 1970 and 2013, their respective Bechdel Test result, and domestic (US) gross in 2013 inflation adjusted dollars. This project aims to answer the question: Is there a statistically significant difference in the mean domestic (US) inflation-adjusted gross between movies that pass the Bechdel Test and movies that fail the Bechdel Test? The relationship between Bechdel Test result and average domestic (US) inflation-adjusted gross will be analyzed using a two-sample *t*-test. 
+
+[^1]: The article link is no longer valid online.
+
+# Data Description 
+
+## Data Wrangling 
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(googlesheets4)
+
+Bechdel_data <- read_sheet("https://docs.google.com/spreadsheets/d/12xXTpjqwY35HV5WcAZtIGxnLc8xmBD0hQPVZKR5njcY/edit?gid=1554984819#gid=1554984819")
+```
+
+Ruthie will put detail on reiterating what was in original data set. Then why we selected variables to focus on binary pass/fail and domestic gross. Short sentence about why choosing inflation adjusted dollars to 2013. Ruthie !   Also automatically NA values are dropped. 
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(dplyr)
+library(tidyr)
+
+Bechdel_data <- Bechdel_data |>
+  select(year, title, binary, domgross_2013) |>
+  mutate(domgross_2013 = suppressWarnings(as.numeric(as.character(domgross_2013)))) |> # R told me it had issues dropping values, but NA was put into google sheets as text. So now it recognizes NA in numeric, and can drop it in the next step.
+  drop_na(year, title, binary, domgross_2013)
+
+glimpse(Bechdel_data)
+```
+
+The selected variables for the Bechdel Test and Movies data are: 
+
+- `year`: Year of release of the movie. 
+- `title`: Movie title 
+- `binary`: Bechdel Test binary categorical variable, the categories are PASS or FAIL in regards to the Bechdel Test.
+- `domgross_2013` : The domestic gross (US) in 2013 inflation adjusted dollars. 
+
+
+## Exploratory Data Analysis 
+
+Ruthie will do
+
+```{r}
+#| echo: false
+#| label: fig-boxplot
+#| fig-cap: "Box plots illustrating the distribution of Domestic Gross (in 2013 USD) and Bechdel Test Results"
+
+library(ggplot2)
+
+ggplot(
+  data = Bechdel_data,
+  mapping = aes(
+    x = binary,
+    y = domgross_2013,
+    fill = binary
+  )
+) + 
+  geom_boxplot() +
+  labs(
+    x = "Bechdel Test Result",
+    y = "Domestic Gross (2013 USD)",
+  )
+```
+
+
+# Results 
+
+
+
+# Discussion/Conclusion 
+
+
+# Appendix
+(optional, if supplemental analyses of interest)
+
+
+# Bibliography 
