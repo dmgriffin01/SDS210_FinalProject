@@ -21,7 +21,7 @@ bibliography: proj_refs.bib
 The Bechdel test was first introduced in "The Rule" which was one of Alison Bechdel's *Dykes to Watch out for* comic series strips. It has since become a staple of conversations around films, tv-shows, and other types of media. The original comic strip was conceptualized by both Alison Bechdel and Liz Walace.
 
 
-![Bechdel Test Orgin Comic ](bechdel-test-comic.jpg)
+![Bechdel Test Orgin Comic](bechdel-test-comic.jpg)
 From this comic came the iconic set of Bechdel Test Rules that used to help evaluate the presence of gender bias in media. The first rule is that there must be two named woman in the film. The second rule is that these two characters must talk to each other and the last rule is that their conversation must be about something besides a man. While these rules are shockingly simple, they have been used over and over again to gain perspective to the point where entire online databases have been created evaluating movies and their Bechdel test score and feedback submitted by movie watchers and film fanatics[@btestscores]. Aside from important pop-culture conversations, we are curious if there is an economic impact associate with the Bechdel test score status and the amount of money a movie makes. Would a movie passing the test make more money because it appeals to a larger audience? Using our data set we will evaluate this question from multiple statistical perspectives. 
 
 
