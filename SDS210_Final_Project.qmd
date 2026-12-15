@@ -21,7 +21,7 @@ From this comic came the iconic set of Bechdel Test Rules that used to help eval
 
 
 Our data was retrieved from the ["fivethirtyeight" Github repository](https://github.com/fivethirtyeight/data/blob/master/bechdel/movies.csv). This data is a collection of movies and variables, specifically regarding the Bechdel Test, used in the 2015 article ["The Dollar-And-Cents Case Against Hollywood's Exclusion of Women"](https://fivethirtyeight.com/features/the-dollar-and-cents-case-against-hollywoods-exclusion-of-women/) by Walt Hickey[^1]. Included in this data set is a selection of movies released between 1970 and 2013, their respective Bechdel Test result, and domestic (US) gross in 2013 inflation adjusted dollars. This project aims to answer the question: Is there a statistically significant difference in the mean domestic (US) inflation-adjusted gross between movies that pass the Bechdel Test and movies that fail the Bechdel Test? The relationship between Bechdel Test result and average domestic (US) inflation-adjusted gross will be analyzed using a two-sample *t*-test.
-
+2
 [^1]: The article link is no longer valid online.
 
 # Data Description
@@ -86,8 +86,80 @@ ggplot(
   labs(
     x = "Bechdel Test Result",
     y = "Domestic Gross (2013 USD)",
+  ) + theme_minimal()
+```
+
+
+```{r}
+ggplot(
+  data = Bechdel_data,
+  mapping = aes(
+    x = year,
+    y = domgross_2013,
+    color = binary
+  )
+) + 
+  geom_point() +
+  labs(
+    x = "Movie release year",
+    y = "Domestic Gross (2013 USD)",
+    color = "Bechdel Test Result"
+  ) + 
+  theme_minimal()+
+    theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
   )
 ```
+
+```{r}
+ggplot(
+  data = Bechdel_data,
+  mapping = aes(
+    x = domgross_2013
+  )
+) + 
+  geom_histogram(bins = 40, color = "white") +
+  labs(
+    x = "Domestic Gross (2013 USD)",
+    y = "Count"
+
+  ) + 
+theme_minimal()+
+    theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  ) + 
+  scale_x_continuous(
+    name = "Domestic Gross (2013 USD)",
+    labels = scales::label_number(scale = 1e-6, suffix = "M")
+  )
+```
+
+```{r}
+ggplot(
+  data = Bechdel_data,
+  mapping = aes(
+    x = domgross_2013,
+    fill = binary 
+  )
+) + 
+  geom_histogram(bins = 40, color = "white") +
+  labs(
+    x = "Domestic Gross (2013 USD)",
+    y = "Count"
+
+  ) + 
+  theme_minimal()+
+    theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  ) + 
+  facet_wrap(~binary)+
+  scale_x_continuous(
+    name = "Domestic Gross (2013 USD)",
+    labels = scales::label_number(scale = 1e-6, suffix = "M")
+  )
+```
+
+
 
 
 # Results
