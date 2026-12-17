@@ -164,7 +164,76 @@ ggplot(
 
 # Results
 
-## Model Analysis
+## Model Analysis For a Two Sample T-test
+
+
+### Choosing Hypothesis
+**Null Hypothesis**
+There is no difference between the average domestic (US) gross product for movies that pass the Bechdel Test and the average average domestic (US) gross product for movies that do not pass the Bechdel Test entire population of movies.
+
+$$H_0: \mu_{pass} - \mu_{fail} = 0$$
+**Alternate Hypothesis**
+There is a difference between the average domestic (US) gross product for movies that pass the Bechdel Test and the average average domestic (US) gross product for movies that do not pass the Bechdel Test entire population of movies.
+
+$$H_A: \mu_{pass} - \mu_{fail} \ne 0$$
+Next we will need to descide the rejection region.
+
+### Rejection Region
+
+Our rejection region will be two tailed since it is possible for there to be both a negative and positive relationship in our alternate hypothesis since it is non-directional. The size of our rejection region will be a significance level of $\alpha = 0.05$.
+
+### Calculating the Test Statistic
+
+Since were using the t-value as our test statistic, we will need to have the means, standard deviations, and size of the two groups to calculate the t-value for our difference in means.
+
+```{r}
+Bechdel_data |>
+  group_by(binary) |>
+  summarize(avg_domgross = mean(domgross_2013),
+            var_domgross = var(domgross_2013),
+            n_movies = n()
+            )
+
+diff_in_means <-  79591919 - 107774371
+std_error_of_diff <- sqrt( (1.98e16 / 982) + (1.06e16 / 794) )
+t <- diff_in_means / std_error_of_diff
+t
+```
+
+
+Checking the work with infer:
+```{r}
+library(infer)
+t_stat <- Bechdel_data |>
+  specify(formula =  domgross_2013 ~ binary) |>
+  hypothesise(null = "point", mu = 0) |>
+  calculate(stat = "t", order = c("PASS", "FAIL"))
+
+t_stat
+```
+
+### Creating the Null Distribution
+Since we're performing a two-sample t-test, our null distribution will be a t-distribution.
+```{r}
+t_dist <- Bechdel_data |>
+  specify(formula = domgross_2013 ~ binary) |>
+  assume(distribution = "t")
+
+t_dist
+
+visualise(t_dist)
+```
+
+### Finding Our P-value
+
+```{r}
+t_dist |>
+  get_p_value(obs_stat = t, direction = "both")
+
+visualise(t_dist) +
+  shade_p_value(obs_stat = t, direction = "both")
+```
+
 
 # Discussion/Conclusion
 
