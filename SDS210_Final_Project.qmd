@@ -26,6 +26,21 @@ Our data was retrieved from the ["fivethirtyeight" Github repository](https://gi
 
 # Data Description
 
+```{r}
+library(tibble)
+library(knitr)
+library(tidyverse)
+
+variables <- tibble(
+  Variable = c("Accounting", "Human Resources", "Marketing", "Operations"),
+  Description = c("1", "2", "3", "4"),
+  Measurement = c("1", "2", "3", "4"),
+)
+
+kable(variables)
+```
+
+
 ## Data Wrangling
 
 ```{r}
