@@ -98,6 +98,12 @@ ggplot(
   )
 ) + 
   geom_boxplot() +
+    
+  scale_y_continuous(
+    name = "Domestic Gross (2013 USD)",
+    labels = scales::label_number(scale = 1e-6, suffix = "M")
+  )
++ coord_cartesian(c(-100, NA))+
   labs(
     x = "Bechdel Test Result",
     y = "Domestic Gross (2013 USD)",
@@ -106,19 +112,22 @@ ggplot(
 
 
 ```{r}
+#| echo: false
+#| label: fig-baryear
+#| fig-cap: "A bar plot representing the number of movies from each year and their Bechdel Test Status"
+
 ggplot(
   data = Bechdel_data,
   mapping = aes(
     x = year,
-    y = domgross_2013,
-    color = binary
+    fill = binary
   )
 ) + 
-  geom_point() +
+  geom_bar(position = "dodge")+
   labs(
     x = "Movie release year",
-    y = "Domestic Gross (2013 USD)",
-    color = "Bechdel Test Result"
+    y = "Number of movies",
+    fill = "Bechdel Test Result"
   ) + 
   theme_minimal()+
     theme(
@@ -126,14 +135,19 @@ ggplot(
   )
 ```
 
+
 ```{r}
+#| echo: false
+#| label: fig-DomgrossHist
+#| fig-cap: "A Histogram recording the Domestic Gross frequency across all movies"
+
 ggplot(
   data = Bechdel_data,
   mapping = aes(
     x = domgross_2013
   )
 ) + 
-  geom_histogram(bins = 40, color = "white") +
+  geom_histogram(bins = 40, color = "white", fill = "violetred4") +
   labs(
     x = "Domestic Gross (2013 USD)",
     y = "Count"
@@ -146,10 +160,14 @@ theme_minimal()+
   scale_x_continuous(
     name = "Domestic Gross (2013 USD)",
     labels = scales::label_number(scale = 1e-6, suffix = "M")
-  )
+  ) 
 ```
 
 ```{r}
+#| echo: false
+#| label: fig-grosshistBin
+#| fig-cap: "A Histogram recording the Domestic Gross frequency for each Bechdel test Status"
+
 ggplot(
   data = Bechdel_data,
   mapping = aes(
@@ -184,7 +202,7 @@ ggplot(
 
 ### Choosing Hypothesis
 **Null Hypothesis**
-There is no difference between the average domestic (US) gross product for movies that pass the Bechdel Test and the average average domestic (US) gross product for movies that do not pass the Bechdel Test entire population of movies.
+There is no difference between the average domestic (US) gross for movies that pass the Bechdel Test and the average domestic (US) gross for movies that do not pass the Bechdel Test.
 
 $$H_0: \mu_{pass} - \mu_{fail} = 0$$
 **Alternate Hypothesis**
