@@ -38,7 +38,7 @@ library(googlesheets4)
 Bechdel_data <- read_sheet("https://docs.google.com/spreadsheets/d/12xXTpjqwY35HV5WcAZtIGxnLc8xmBD0hQPVZKR5njcY/edit?gid=1554984819#gid=1554984819")
 ```
 
-Ruthie will put detail on reiterating what was in original data set. Then why we selected variables to focus on binary pass/fail and domestic gross. Short sentence about why choosing inflation adjusted dollars to 2013. Ruthie ! Also automatically NA values are dropped.
+Ruthie will put detail on reiterating what was in original data set. Then why we selected variables to focus on binary pass/fail and domestic gross. Short sentence about why choosing inflation adjusted dollars to 2013. Also Ruthie will put in wrangling sentence about how NA values are dropped.
 
 ```{r}
 #| echo: false
