@@ -98,19 +98,17 @@ ggplot(
   )
 ) + 
   geom_boxplot() +
-    
   scale_y_continuous(
     name = "Domestic Gross (2013 USD)",
     labels = scales::label_number(scale = 1e-6, suffix = "M")
-  )
-+ coord_cartesian(c(-100, NA))+
+  ) + coord_cartesian(c(-100, NA))+
   labs(
     x = "Bechdel Test Result",
     y = "Domestic Gross (2013 USD)",
   ) + theme_minimal()
 ```
 
-
+Was interested in seeing how the number of movies passing changed with the year
 ```{r}
 #| echo: false
 #| label: fig-baryear
@@ -136,6 +134,7 @@ ggplot(
 ```
 
 
+For the next two figures was interested in the mean as a central tendancy and how/if the distribution would be noticibly different for sorted by PASS/FAIL
 ```{r}
 #| echo: false
 #| label: fig-DomgrossHist
@@ -147,7 +146,7 @@ ggplot(
     x = domgross_2013
   )
 ) + 
-  geom_histogram(bins = 40, color = "white", fill = "violetred4") +
+  geom_histogram(bins = 40, color = "white", fill = "violetred4")+
   labs(
     x = "Domestic Gross (2013 USD)",
     y = "Count"
@@ -179,7 +178,6 @@ ggplot(
   labs(
     x = "Domestic Gross (2013 USD)",
     y = "Count"
-
   ) + 
   theme_minimal()+
     theme(
@@ -198,7 +196,6 @@ ggplot(
 # Results
 
 ## Model Analysis For a Two Sample T-test
-
 
 ### Choosing Hypothesis
 **Null Hypothesis**
@@ -244,6 +241,8 @@ t_stat <- Bechdel_data |>
 
 t_stat
 ```
+We will use this t-statistic to help evaluate the null hypothesis and measure within the null distribution how likely it is for this t-statistic to occur.
+
 
 ### Creating the Null Distribution
 Since we're performing a two-sample t-test, our null distribution will be a t-distribution.
@@ -259,6 +258,8 @@ visualise(t_dist)
 
 ### Finding Our P-value
 
+We are looking for the probability of observing a t-value as extreme as 4.87 assuming the null hypothesis is true.
+
 ```{r}
 t_dist |>
   get_p_value(obs_stat = t, direction = "both")
@@ -267,8 +268,52 @@ visualise(t_dist) +
   shade_p_value(obs_stat = t, direction = "both")
 ```
 
+Our p-value is 0.00000123 which means our t-statistic is extremely unlikely if our null hypothesis is true.
 
 # Discussion/Conclusion
+
+While our p-value is very small and falls within the rejection region, we need to check some assumptions associated with the two sample t-test before concluding that we can reject the null hypothesis.
+
+### Independence
+We are looking at movies released in different years and their titles have been included in the data set. The most obvious violation of independence would be if a movie was included multiple times. There isn't any instances where a movie is repeated but there are multiple movies in the same franchise. This may be a small violation of independence but we are going to assume its not enough to cause a big difference because there are many other factors like directors that have more of an effect on the final movies.
+
+### Normality
+
+To check for normality, we can look at the bootstrap distribution of the means for the two groups o see if the means are normally distributed.
+
+```{r}
+set.seed(12)
+BectPass <- Bechdel_data |>
+  filter(binary == "PASS")
+
+bootstrapped_BectPass <-BectPass |>
+  specify(response=domgross_2013) |>
+  generate(reps=1000, type="bootstrap") |>
+  calculate(stat="mean")
+
+visualize(bootstrapped_BectPass)
+
+
+```
+
+```{r}
+set.seed(12)
+
+BectFail <- Bechdel_data |>
+  filter(binary == "FAIL")
+
+
+bootstrapped_BectFail <-BectFail |>
+  specify(response=domgross_2013) |>
+  generate(reps=1000, type="bootstrap") |>
+  calculate(stat="mean")
+
+visualize(bootstrapped_BectFail) 
+```
+
+This shows that both of the Bechdel Test Status produce a distribution of means that is normal. This indicates our assumption of normality is justified.
+
+
 
 # Appendix
 
