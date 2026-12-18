@@ -199,7 +199,7 @@ ggplot(
 # Results
 
 ## Model Analysis For a Two Sample T-test
-We chose the Two Sample *t*-test because our explanatory variable is a binary categorical variable and our outcome variable is a numeric variable. 
+We chose the Two Sample *t*-test because our explanatory variable is a binary categorical variable and our outcome variable is a numeric variable, and our research question involves comparing a difference in means.
 
 ### Choosing Hypothesis
 **Null Hypothesis**
@@ -207,10 +207,10 @@ There is no difference between the average domestic (US) gross for movies that p
 
 $$H_0: \mu_{pass} - \mu_{fail} = 0$$
 **Alternate Hypothesis**
-There is a difference between the average domestic (US) gross product for movies that pass the Bechdel Test and the average average domestic (US) gross product for movies that do not pass the Bechdel Test entire population of movies.
+There is a difference between the average domestic (US) gross product for movies that pass the Bechdel Test and the average domestic (US) gross product for movies that do not pass the Bechdel Test entire population of movies.
 
 $$H_A: \mu_{pass} - \mu_{fail} \ne 0$$
-Next we will need to decide the rejection region.
+Next we will decided the rejection region.
 
 ### Rejection Region
 
