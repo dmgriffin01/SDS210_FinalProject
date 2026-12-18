@@ -2475,7 +2475,7 @@ Table 1: Description of Selected Variables
 </section>
 <section id="exploratory-analysis" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="exploratory-analysis">Exploratory Analysis</h2>
-<p>From our newly wrangled data, we wanted to create some data visualizations to better familiarize us with our data set. First, we summarized the count of movies that passed and failed the Bechdel Test from 1970 to 2013, then further calculated the percentage out of 1,776, the mean domestic gross, and the standard deviations from the mean between the pass/fail groups in <a href="#tbl-btest-summary" class="quarto-xref">Table 2</a>. From our data, 982 movies (55.3%) failed the Bechdel Test and 794 movies (44.7%) passed. Slightly more movies failed the Bechdel Test than passed from 1970 to 2013. The mean domestic gross for movies that failed the Bechdel Test is $107,774,371 and the mean for movies that passed is $79,591,919.</p>
+<p>From our newly wrangled data, we wanted to create some data visualizations to better familiarize us with our data set. First, we summarized the count of movies that passed and failed the Bechdel Test from 1970 to 2013, then further calculated the percentage out of 1,776, and the median domestic gross for the pass/fail groups in <a href="#tbl-btest-summary" class="quarto-xref">Table 2</a>. From our data, 982 movies (55.3%) failed the Bechdel Test and 794 movies (44.7%) passed. Slightly more movies failed the Bechdel Test than passed from 1970 to 2013. The mean domestic gross for movies that failed the Bechdel Test is $107,774,371 and the mean for movies that passed is $79,591,919. At first glance, it seems that the movies that fail the Bechdel Test have a higher mean domestic gross. It is worth visualizing the distributions of the pass/fail groups too.</p>
 <div class="cell">
 <div id="tbl-btest-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -2523,7 +2523,7 @@ Table 2: Summary of Bechdel Test Results and Average Domestic Gross (1970–201
 </figure>
 </div>
 </div>
-<p>We also compared the domestic gross (in 2013 USD) for the movies in our data set by their Bechdel Test results in <a href="#fig-boxplot" class="quarto-xref">Figure 1</a>.</p>
+<p><a href="#fig-boxplot" class="quarto-xref">Figure 1</a> compares the distribution of domestic gross (in 2013 USD) for the movies in our data that failed or passed the Bechdel Test. Both groups display a strong right skewed distribution, seen by the many high domestic gross outliers surpassing 250 million US dollars. The median and interquartile range for movies that failed the test appear to be slightly greater than the gross for movies that passed. Since the boxplots show the strong right-skew of our data, it is worth calculating the median and interquartile range (IQR) directly to best interpret the distributions as opposed to the previous mean and standard deviation summary statistics.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-boxplot" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2536,6 +2536,41 @@ Figure 1: Box plots illustrating the distribution of Domestic Gross (in 2013 US
 </figcaption>
 </figure>
 </div>
+</div>
+</div>
+<p><a href="#tbl-median" class="quarto-xref">Table 3</a> summarizes the median and IQR of domestic gross by Bechdel Test Result. <a href="#fig-boxplot" class="quarto-xref">Figure 1</a> showed the distributions were heavily right-skewed so the median and interquartile range (IQR) are used rather than the mean and standard deviation, as they are resistant to those high outliers. Again, we saw movies that failed the Bechdel test had a higher typical gross, with a median of $64,802,482 compared to $46,277,749 for movies that passed. Movies that failed the Bechdel Test also had a greater variability in domestic gross with the middle 50% of revenues spanning an IQR of $110,239,699, compared to a narrower IQR of $87,783,045 for movies that passed the Bechdel Test. The median and IQR suggest that films that fail the Bechdel test earned a higher domestic gross compared to movies that passed.</p>
+<div class="cell">
+<div id="tbl-median" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-median-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 3: Summary of Median and IQR of Domestic Gross (in 2013 USD) by Bechdel Test Result
+</figcaption>
+<div aria-describedby="tbl-median-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Bechdel Test Result</th>
+<th style="text-align: right;">Median Domestic Gross (2013 USD)</th>
+<th style="text-align: right;">IQR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">FAIL</td>
+<td style="text-align: right;">64802482</td>
+<td style="text-align: right;">110239699</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PASS</td>
+<td style="text-align: right;">46277749</td>
+<td style="text-align: right;">87783045</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
 </div>
 </div>
 <p>Was interested in seeing how the number of movies passing changed with the year</p>

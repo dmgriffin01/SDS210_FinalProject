@@ -86,7 +86,7 @@ kable(variables)
 
 ## Exploratory Analysis
 
-From our newly wrangled data, we wanted to create some data visualizations to better familiarize us with our data set. First, we summarized the count of movies that passed and failed the Bechdel Test from 1970 to 2013, then further calculated the percentage out of 1,776, the mean domestic gross, and the standard deviations from the mean between the pass/fail groups in @tbl-btest-summary. From our data, 982 movies (55.3%) failed the Bechdel Test and 794 movies (44.7%) passed. Slightly more movies failed the Bechdel Test than passed from 1970 to 2013. The mean domestic gross for movies that failed the Bechdel Test is \$107,774,371 and the mean for movies that passed is \$79,591,919. 
+From our newly wrangled data, we wanted to create some data visualizations to better familiarize us with our data set. First, we summarized the count of movies that passed and failed the Bechdel Test from 1970 to 2013, then further calculated the percentage out of 1,776, and the median domestic gross for the pass/fail groups in @tbl-btest-summary. From our data, 982 movies (55.3%) failed the Bechdel Test and 794 movies (44.7%) passed. Slightly more movies failed the Bechdel Test than passed from 1970 to 2013. The mean domestic gross for movies that failed the Bechdel Test is \$107,774,371 and the mean for movies that passed is \$79,591,919. At first glance, it seems that the movies that fail the Bechdel Test have a higher mean domestic gross. It is worth visualizing the distributions of the pass/fail groups too.
 
 ```{r}
 #| echo: false
@@ -108,8 +108,7 @@ bechdel_summary <- Bechdel_data |>
 kable(bechdel_summary, align =c("l", "r", "r", "r", "r"))
 ```
 
-
-We also compared the domestic gross (in 2013 USD) for the movies in our data set by their Bechdel Test results in @fig-boxplot.
+@fig-boxplot compares the distribution of domestic gross (in 2013 USD) for the movies in our data that failed or passed the Bechdel Test. Both groups display a strong right skewed distribution, seen by the many high domestic gross outliers surpassing 250 million US dollars. The median and interquartile range for movies that failed the test appear to be slightly greater than the gross for movies that passed. Since the boxplots show the strong right-skew of our data, it is worth calculating the median and interquartile range (IQR) directly to best interpret the distributions as opposed to the previous mean and standard deviation summary statistics. 
 
 ```{r}
 #| echo: false
@@ -136,6 +135,28 @@ ggplot(
     labels = scales::label_number(scale = 1e-6, suffix = "M")
   )
 ```
+
+@tbl-median summarizes the median and IQR of domestic gross by Bechdel Test Result. @fig-boxplot showed the distributions were heavily right-skewed so the median and interquartile range (IQR) are used rather than the mean and standard deviation, as they are resistant to those high outliers. Again, we saw movies that failed the Bechdel test had a higher typical gross, with a median of \$64,802,482 compared to \$46,277,749 for movies that passed. Movies that failed the Bechdel Test also had a greater variability in domestic gross with the middle 50% of revenues spanning an IQR of \$110,239,699, compared to a narrower IQR of $87,783,045 for movies that passed the Bechdel Test. The median and IQR suggest that films that fail the Bechdel test earned a higher domestic gross compared to movies that passed. 
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| label: tbl-median
+#| tbl-cap: "Summary of Median and IQR of Domestic Gross (in 2013 USD) by Bechdel Test Result"
+
+bechdel_summary <- Bechdel_data |>
+  summarise(
+    `Median Domestic Gross (2013 USD)` = round(median(domgross_2013, na.rm = TRUE), 2),
+    `IQR` = round(IQR(domgross_2013, na.rm = TRUE), 2),
+    .by = binary
+  ) |>
+  rename(`Bechdel Test Result` = binary)
+
+kable(bechdel_summary)
+```
+
+
 
 Was interested in seeing how the number of movies passing changed with the year
 ```{r}
