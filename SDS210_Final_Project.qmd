@@ -1,6 +1,8 @@
 ---
 title: "Movies and the Bechdel Test"
-author: "Dahlia G. and Ruthie H."
+author: 
+  - "Dahlia Griffin"
+  - "Ruthie Harkins"
 format:
   html:
     embed-resources: true
@@ -48,7 +50,7 @@ Bechdel_data <- read_sheet("https://docs.google.com/spreadsheets/d/12xXTpjqwY35H
 The original data set has 15 variables for the 1794 total movies recorded between 1970 and 2013. We do not need all 15 variables for our analysis of Bechdel Test result and its effect on gross domestic product, so we have to filter the raw data. There is a detailed variable that specifies why a movie failed the Bechdel test with extra information about how it might have met one requirement, but not all three. Since our research question is only focused on strictly if a movie passed the Bechdel Test, we only want to include the binary categorical variable in the data set telling us if it passed or failed the Bechdel Test which is referred to as `binary`. 
 We also selected the domestic (US) gross in 2013 inflation adjusted dollars (referred to as `domgross_2013`) rather than the domestic (US) gross values. We chose the inflation adjusted dollars because we can track the gross dollar amounts through the \~40 year span the data was collected, and account for the changing value of 1 US dollar over time. In that way it converts each movie's sales into a constant 2013 dollar amount for fair comparison over time. 
 The last step before preliminary exploratory data analysis is to drop any movies that are missing values in the `binary` or `domgross_2013` categories. The Google Sheet file saved `NA` values in `domgross_2013` as text, so we had to convert the values for this variable into numeric characters, and then drop the `NA` values. The number of observations decreased from 1794 movies to 1776 movies. We also also included the variables `year` for exploratory data analysis and `title` as additional information (that we may use to check *t*-test independence assumption). 
-We wrangled the data to show us the following four variables for the data set.The unit of observation for our wrangled data set is an individual movie. For example, the first row of our data shows that the 2013 movie titled "21 & over" failed the Bechdel test and had a domestic (2013 USD) gross product of $25,682,380.@tbl-variables details the variables and their descriptions.
+We wrangled the data to show us the following four variables for the data set.The unit of observation for our wrangled data set is an individual movie. For example, the first row of our data shows that the 2013 movie titled "21 & over" failed the Bechdel test and had a domestic (2013 USD) gross product of $25,682,380. @tbl-variables details the variables and their descriptions.
 
 ```{r}
 #| echo: false
