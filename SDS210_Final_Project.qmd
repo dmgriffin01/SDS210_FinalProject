@@ -414,7 +414,7 @@ ggplot(data = Bechdel_data, aes(x = budget_2013, y = domgross_2013, color = bina
 To ensure the validity of our two-sample *t*-test, we evaluated three core assumptions: independence, normality, and equal variance.
 
 #### Independence
-We are looking at movies released in different years and their titles have been included in the data set. The most obvious violation of independence would be if a movie was included multiple times. There are no instances where a movie is repeated but there are multiple movies in the same franchise. This may be a small violation of independence because franchise installments may share audeinces, directors, or studios, but given our large sample size of 1.776 over four decades, we assume this possible overlap does not meaningfully affect our results and that we pass the independence assumption. 
+We are looking at movies released in different years and their titles have been included in the data set. The most obvious violation of independence would be if a movie was included multiple times. There are no instances where a movie is repeated but there are multiple movies in the same franchise. This may be a small violation of independence because franchise installments may share audeinces, directors, or studios, but given our large sample size of 1,776 over four decades, we assume this possible overlap does not meaningfully affect our results and that we pass the independence assumption. 
 
 #### Normality
 Although the raw distributions of domestic gross for both passing and failing films are heavily right-skewed (@fig-boxplot), the Central Limit Theorem tells us that the sampling distribution of the sample mean approaches normality when sample sizes are sufficiently large (failing movies = 982, passing movies = 794). To verify this directly, we generated bootstrap distributions of the sample means using 1,000 resamples for each group, shown in @fig-normality-1 and @fig-normality-2. Both bootstrap histograms appear unimodal, symmetric, and bell-shaped, confirming that our assumption of normality for the difference in means is justified.   
@@ -435,7 +435,13 @@ bootstrapped_BectPass <-BectPass |>
   generate(reps=1000, type="bootstrap") |>
   calculate(stat="mean")
 
-visualize(bootstrapped_BectPass)
+visualize(bootstrapped_BectPass) +
+  scale_x_continuous(labels = scales::label_dollar(scale = 1e-6, suffix = "M")) +
+  labs(
+    title = "Bootstrapped Mean Domestic Gross (PASS)",
+    x = "Mean Domestic Gross (2013 USD)",
+    y = "Count"
+  )
 ```
 
 ```{r}
@@ -456,9 +462,15 @@ bootstrapped_BectFail <-BectFail |>
   generate(reps=1000, type="bootstrap") |>
   calculate(stat="mean")
 
-visualize(bootstrapped_BectFail) 
+visualize(bootstrapped_BectFail) +
+  scale_x_continuous(labels = scales::label_dollar(scale = 1e-6, suffix = "M")) +
+  labs(
+    title = "Bootstrapped Mean Domestic Gross (FAIL)",
+    x = "Mean Domestic Gross (2013 USD)",
+    y = "Count"
+  )
 ```
 
 #### Equal Variance
 
-The two sample t-test also assumes the two groups have equal variance. If the variances of the PASS and FAIL groups are not equal, R automatically applies Welch's two-sample t-test, which does not assume equal variances and adjusts the degrees of freedom appropriately. Since we have 1757 degrees of freedom in our t-distribution but we had 1776 observations, it indicates that the variances of the two groups wasn't equal but R has already adjusted to fix the issue.
+The two sample t-test also assumes the two groups have equal variance. If the variances of the PASS and FAIL groups are not equal, then this assumption does not hold. Since we have 1757 degrees of freedom in our t-distribution but we had 1776 observations, it indicates that the variances of the two groups wasn't equal. However, R automatically applies Welch's two-sample t-test, which does not assume equal variances and adjusts the degrees of freedom appropriately.
