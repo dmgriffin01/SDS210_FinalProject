@@ -497,10 +497,10 @@ t_dist |>
 #| label: fig-visual-pvalue
 #| fig-cap: "Null distribution with P-value(red) and Significance Level(blue) shaded "
 
-t_crit <- qt(1 - 0.05 / 2, df = 1757)
+
 
 visualise(t_dist) +
-  shade_p_value(obs_stat = t, direction = "both") + shade_p_value(obs_stat = t_crit, direction = "both", color = "transparent", fill = "blue") 
+  shade_p_value(obs_stat = t, direction = "both")  
 ```
 
 ### Confidence Interval Corroborates Result of *t*-test 
