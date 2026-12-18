@@ -23,11 +23,11 @@ From this comic came the iconic set of Bechdel Test Rules that are used to help 
 
 While these rules are shockingly simple, they have been used over and over again to gain perspective to the point where entire online databases have been created evaluating movies and their Bechdel test score and feedback submitted by movie watchers and film fanatics [@btestscores]. Aside from important pop-culture conversations, we are curious if there is an economic impact associated with the Bechdel test score status and the amount of money a movie makes. If women feel like their gender is more represented in a movie, we hypothesize that they are more likely to want to watch that movie in theaters. Would a movie passing the test make more money because it appeals to a larger audience? Using our data set we will evaluate this question from multiple statistical perspectives. 
 
-Our data was retrieved from the ["fivethirtyeight" Github repository](https://github.com/fivethirtyeight/data/blob/master/bechdel/movies.csv). which accompanied the article [The Dollar-And-Cents Case Against Hollywood's Exclusion of Women](https://fivethirtyeight.com/features/the-dollar-and-cents-case-against-hollywoods-exclusion-of-women/)[^1] [@hickey2014dollar] which examined 1,794 films released between 1970 and 2013. The data set is comprised of a selection of movies released between 1970 and 2013, and include variables of interest such as their respective Bechdel Test result, and domestic (US) gross in 2013 inflation adjusted dollars. This project aims to answer the question: Is there a statistically significant difference in the mean domestic (US) inflation-adjusted gross between movies that pass the Bechdel Test and movies that fail the Bechdel Test? 
+Our data was retrieved from the ["fivethirtyeight" Github repository](https://github.com/fivethirtyeight/data/blob/master/bechdel/movies.csv). which accompanied the article [The Dollar-And-Cents Case Against Hollywood's Exclusion of Women](https://fivethirtyeight.com/features/the-dollar-and-cents-case-against-hollywoods-exclusion-of-women/)[^1] [@hickey2014dollar] which examined 1,794 films released between 1970 and 2013 and includes variables of interest such as their respective Bechdel Test result, and domestic (US) gross in 2013 inflation adjusted dollars. This project aims to answer the question: Is there a statistically significant difference in the mean domestic (US) inflation-adjusted gross between movies that pass the Bechdel Test and movies that fail the Bechdel Test? 
 
 [^1]: The article link is no longer valid online.
 
-The relationship between Bechdel Test result and average domestic (US) inflation-adjusted gross will be analyzed using a two-sample *t*-test[^2]. In this analysis, the explanatory variable is a movie's binary Bechdel Test result (pass or fail), and the outcome variable is its domestic (US) box office gross in 2013 adjusted dollars.
+The relationship between Bechdel Test result and average domestic (US) inflation-adjusted gross will be analyzed using a two-sample *t*-test. In this analysis, the explanatory variable is a movie's binary Bechdel Test result (pass or fail), and the outcome variable is its domestic (US) box office gross in 2013 adjusted dollars.
 
 # Exploratory Data Analysis 
 
@@ -48,13 +48,13 @@ library(tidyr)
 Bechdel_data <- read_sheet("https://docs.google.com/spreadsheets/d/12xXTpjqwY35HV5WcAZtIGxnLc8xmBD0hQPVZKR5njcY/edit?gid=1554984819#gid=1554984819")
 ```
 
-The original data set has 15 variables for the 1,794 total movies recorded between 1970 and 2013. We do not need all 15 variables to evaluate how a movie's Bechdel Test resultrelates to its gross domestic product, so we have to filter the raw data. There is a detailed variable that specifies why a movie failed the Bechdel test with extra information about how it might have met one requirement, but not all three. Since our research question is only focused on strictly if a movie passed the Bechdel Test, we only want to include the binary categorical variable in the data set telling us if it passed or failed the Bechdel Test which is referred to as `binary`. 
+The original data set has 15 variables for the 1,794 total movies recorded between 1970 and 2013. We filtered the raw data to include four variables There is a detailed variable that specifies why a movie failed the Bechdel test with extra information about how it might have met one requirement, but not all three. Since our research question is only focused on strictly if a movie passed the Bechdel Test, we only want to include the binary categorical variable in the data set telling us if it passed or failed the Bechdel Test. 
 
-We also selected the domestic (US) gross in 2013 inflation adjusted dollars (referred to as `domgross_2013`) rather than the domestic (US) gross values. We chose the inflation adjusted dollars because we can track the gross dollar amounts through the \~40 year span the data was collected, and account for the changing value of 1 US dollar over time. In that way it converts each movie's sales into a constant 2013 dollar amount for fair comparison over time. 
+We also selected the domestic (US) gross in 2013 inflation adjusted dollars rather than the domestic (US) gross values. We chose the inflation adjusted dollars because we can track the gross dollar amounts through the \~40 year span the data was collected, and account for the changing value of 1 US dollar over time. In that way it converts each movie's sales into a constant 2013 dollar amount for fair comparison over time. 
 
-The last step before preliminary exploratory data analysis is to drop any movies that are missing values in the `binary` or `domgross_2013` categories. The Google Sheet file saved `NA` values in `domgross_2013` as text, so we had to convert the values for this variable into numeric characters, and then drop the `NA` values. This discarded 18 observations, which changed our data set from 1,794 movies to 1,776 movies. We also also included the variables `year` for exploratory data analysis and `title` as additional information (that we may use to check *t*-test independence assumption). 
+The last step before preliminary exploratory data analysis is to drop any movies that are missing values. The Google Sheet file saved missing values as text, so we had to convert the values for this variable into numeric characters, and then drop the missing values. This discarded 18 observations, which changed our data set from 1,794 movies to 1,776 movies. We also included the variables for year the movie came out for exploratory data analysis and the titles of the movies as additional information (that we may use to check *t*-test independence assumption). 
 
-We wrangled the data to show us the following four variables for the data set.The unit of observation for our wrangled data set is an individual movie. For example, the first row of our data shows that the 2013 movie titled "21 & over" failed the Bechdel test and had a domestic (2013 USD) gross product of $25,682,380. @tbl-variables details the variables and their descriptions.
+We wrangled the data to show us the following four variables for the data set.The unit of observation for our wrangled data set is an individual movie. For example, the first row of our data shows that the 2013 movie titled "21 & over" failed the Bechdel test and had a domestic (2013 USD) gross product of \$25,682,380. @tbl-variables details the variables and their descriptions.
 
 ```{r}
 #| echo: false
@@ -65,8 +65,6 @@ Bechdel_data <- Bechdel_data |>
   select(year, title, binary, domgross_2013) |>
   mutate(domgross_2013 = suppressWarnings(as.numeric(as.character(domgross_2013)))) |> # R told me it had issues dropping values, but NA was put into google sheets as text. So now it recognizes NA in numeric, and can drop it in the next step.
   drop_na(year, title, binary, domgross_2013)
-
-glimpse(Bechdel_data)
 ```
 
 ```{r}
@@ -86,7 +84,7 @@ kable(variables)
 
 ## Exploratory Analysis
 
-From our newly wrangled data, we wanted to create some data visualizations to better familiarize us with our data set. First, we summarized the count of movies that passed and failed the Bechdel Test from 1970 to 2013, then further calculated the percentage out of 1,776, and the median domestic gross for the fail/pass groups in @tbl-btest-summary. From our data, 982 movies (55.3%) failed the Bechdel Test and 794 movies (44.7%) passed. Slightly more movies failed the Bechdel Test than passed from 1970 to 2013. The mean domestic gross for movies that failed the Bechdel Test is \$107,774,371 and the mean for movies that passed is \$79,591,919. At first glance, it seems that the movies that fail the Bechdel Test have a higher mean domestic gross. It is worth visualizing the distributions of the pass/fail groups too.
+From our newly wrangled data, we wanted to create some data visualizations to better familiarize us with our data set. First, we summarized the count of movies that passed and failed the Bechdel Test from 1970 to 2013, then further calculated the percentage out of 1,776, and the mean domestic gross for the fail/pass groups in @tbl-btest-summary. From our data, 982 movies (55.3%) failed the Bechdel Test and 794 movies (44.7%) passed. Slightly more movies failed the Bechdel Test than passed from 1970 to 2013. The mean domestic gross for movies that failed the Bechdel Test is \$107,774,371 and the mean for movies that passed is \$79,591,919. At first glance, it seems that the movies that fail the Bechdel Test have a higher mean domestic gross. It is worth visualizing the distributions of the pass/fail groups too.
 
 ```{r}
 #| echo: false
@@ -254,7 +252,9 @@ ggplot(
 # Results
 
 ## Model Analysis For a Two Sample T-test
-We chose the Two Sample *t*-test because our explanatory variable is a binary categorical variable (`binary`) and our outcome variable is a numeric variable (`domgross_2013`), and our research question involves comparing a difference in means. While the strong right-skew of the distributions of domestic gross for both the failing and passing groups seen in @fig-boxplot may influence the sample means, our large sample sizes of 982 for movies that fail the Bechdel Test and 794 movies that pass the Bechdel Test (shown in @tbl-btest-summary) allow us to proceed with a Two Sample *t*-test (Normality assumption in Discussion/Conclusion). 
+We chose the Two Sample *t*-test because our explanatory variable is a binary categorical variable (`binary`) and our outcome variable is a numeric variable (`domgross_2013`), and our research question involves comparing a difference in means. While the strong right-skew of the distributions of domestic gross for both the failing and passing groups seen in @fig-boxplot may influence the sample means, our large sample sizes of 982 for movies that fail the Bechdel Test and 794 movies that pass the Bechdel Test (shown in @tbl-btest-summary) allow us to proceed with a Two Sample *t*-test. 
+
+To evaluate whether the observed difference in average box office gross reflects a true population difference rather than random chance, we conducted a two-tailed Welch's two-sample t-test at a significance level of $\alpha$ = 0.05.
 
 ### Choosing Hypothesis
 **Null Hypothesis**
@@ -324,7 +324,7 @@ t_stat <- Bechdel_data |>
   calculate(stat = "t", order = c("PASS", "FAIL"))
 ```
 
-@tbl-tstat shows the manual t-statistic we calculated compared to the t-statistic calculated by the `infer` package in R. The t-statistic values agree with each other, showing a rounded t-value of -4.87. The t-value means the average domestic box office gross for movies that passed the Bechdel Test is 4.87 standard errors less than the average for movies that failed the Bechdel Test. We will use this t-statistic to help evaluate the null hypothesis and measure within the null distribution how likely it is for this t-statistic to occur.
+@tbl-tstat shows the manual t-statistic we calculated compared to the t-statistic calculated by R. The t-statistic values agree with each other, showing a rounded t-value of -4.87. The t-value means the average domestic box office gross for movies that passed the Bechdel Test is 4.87 standard errors less than the average for movies that failed the Bechdel Test. We will use this t-statistic to help evaluate the null hypothesis and measure within the null distribution how likely it is for this t-statistic to occur.
 
 ```{r}
 #| echo: false
@@ -389,7 +389,9 @@ Because our p-value of 0.00000123 is much less than our significance level of $\
 We calculated the confidence interval using the `infer` package as well, and we got a 95% confidence interval of [-39,531,870, -16,833,035]. This means we are 95% confident that the true mean domestic (US) inflation-adjusted gross for movies that pass the Bechdel Test is between \$39.53 million and \$16.83 million lower than for movies that fail the test. 
 
 ```{r}
-
+#| echo: false
+#| message: false
+#| warning: false
 
 diff_in_means <- Bechdel_data |>
   specify(domgross_2013 ~ binary) |>
@@ -403,18 +405,31 @@ ci_theoretical <- Bechdel_data |>
 
 Because the entire confidence interval falls below zero, this means that the null hypothesis value of 0 falls outside our range of plausible values for the true difference in average domestic gross. Thus, the confidence interval supports our conclusion from the p-value, that we reject the null hypothesis, and thus we have strong statistical evidence that movies that passed the Bechdel Test have significantly lower average domestic gross than movies that failed the test between 1970 and 2013. 
 
-# Discussion/Conclusion
+# Discussion
 
-While our p-value is very small and falls within the rejection region, we need to check some assumptions associated with the two sample t-test before concluding that we can reject the null hypothesis.
+## Conclusion
+We set out to investigate whether movies that pass the Bechdel Test earn a different average domestic (US) gross product than movies that fail the test, hypothesizing that stronger female representation might appeal to a broader audience and drive higher revenue. Contrary to our initial expectation, our analysis of 1,776 films released between 1970 and 2013 reveals the opposite. The mean gross for movies that passed the Bechdel Test (\$79.6 million) was less than that of movies that failed the Bechdel Test (\$107.8 million). Using a two-tailed Two-Sample *t*-test, we found strong statistical evidence that this difference is unlikely to be due to chance alone ($t = -4.87$, $df = 1757$, $p < 0.00000123$). We are 95% confident that the true average domestic gross for movies that pass the test is between \$16.8 million and \$39.5 million lower than that of movies that fail the test.
 
-### Assumptions
+These findings suggest that movies with better female representation under the Bechdel Test have not outperformed male-dominated films (that failed the Bechdel Test) in total domestic ticket sales. However, this result should not be interpreted as evidence that including women causes a movie to make less money. Our study is limited by not taking into account that movie studios often allocate production and marketing budgets to male-led action blockbusters and franchises that are more likely to fail the Bechdel Test.
+
+## Limitations 
+There are several limitations in our data and methodology to consider when interpreting our results. First, our dataset only includes movies released up to 2013, so it does not capture the last decade of released movies. As time goes on, it is clear that there are more popular movies with women leads, women directors, women producers, and movies that esepecially cater towards female viewers. Secondly, in our data wrangling, we chose not to include the detailed Bechdel Test breakdown variable, which would have shown nuance in that films could have had a strong female lead that never spoke to another woman, or also that a movie just had a brief scene that passed without women empowerment being a big theme in the movie. Finally,domestic gross measures total revenue rather than the return in revenue against the cost of making the film, meaning a high-grossing film that fails the Bechdel Test could still be less profitable than a lower-budget film that passes.
+
+## Further Questions
+The next steps from our conclusion that movies that passed the Bechdel Test had a lesser average gross compared to movies that failed the test between 1970 and 2013 is an investigation of why this could be the case. Future analyses could incorporate the original dataset's production budget, to see if movie studios funnel more money into male-dominated franchises. The production budget can also be used to compare the return on investment, to see if films that pass the test are actually more profitable per dollar spent than higher budget movies that fail the test.
+
+
+# Appendix
+
+## Assumptions
 The three assumptions we make to complete a two-sample t-test are independance, normality, and equal varience. 
+
 #### Independence
 We are looking at movies released in different years and their titles have been included in the data set. The most obvious violation of independence would be if a movie was included multiple times. There isn't any instances where a movie is repeated but there are multiple movies in the same franchise. This may be a small violation of independence but we are going to assume its not enough to cause a big difference because there are many other factors like directors that have more of an effect on the final movies.
 
 #### Normality
 
-To check for normality, we can look at the bootstrap distribution of the means for the two groups o see if the means are normally distributed.
+To check for normality, we can look at the bootstrap distribution of the means for the two groups to see if the means are normally distributed.
 
 ```{r}
 set.seed(12)
@@ -452,12 +467,6 @@ This shows that both of the Bechdel Test Status produce a distribution of means 
 
 The two sample t-test also assumes the two groups have equal variance. If the variances of the PASS and FAIL groups are not equal, R will automatically adjust the degrees of freedom of the t-distribution. Since we have 1757 degrees of freedom in our t-distribution but we had 1776 observations, it indicates that the variances of the two groups wasn't equal but R has already adjusted to fix the issue.
 
-### Conclusion
 
-
-
-# Appendix
-
-(optional, if supplemental analyses of interest)
 
 # Bibliography
