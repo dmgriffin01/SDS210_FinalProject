@@ -12,7 +12,7 @@ format:
 bibliography: proj_refs.bib
 ---
 
-![Bechdel Test Orgin Comic by Alison Bechdel](bechdel-test-comic.jpg)
+![Bechdel Test Origin Comic by Alison Bechdel](bechdel-test-comic.jpg)
 
 # Introduction
 The Bechdel test was first introduced in "The Rule" which was one of Alison Bechdel's *Dykes to Watch out for* comic series strips[^1]. It has since become a staple of conversations around films, TV-shows, and other types of media. The original comic strip was conceptualized by both Alison Bechdel and Liz Wallace.
@@ -58,7 +58,7 @@ We also selected the domestic (US) gross in 2013 inflation adjusted dollars rath
 
 The last step before preliminary exploratory data analysis was discarding 18 movies with missing domestic gross values, resulting in a final sample of 1,776 films. We also included the variables for year the movie came out for exploratory data analysis and the titles of the movies as additional information (that we may use to check *t*-test independence assumption). 
 
-We wrangled the data to show us the following four variables for the data set.The unit of observation for our wrangled data set is an individual movie. For example, the first row of our data shows that the 2013 movie titled "21 & over" failed the Bechdel test and had a domestic (2013 USD) gross product of \$25,682,380. @tbl-variables details the variables and their descriptions.
+We wrangled the data to show us the following four variables for the dataset.The unit of observation for our wrangled dataset is an individual movie. For example, the first row of our data shows that the 2013 movie titled "21 & over" failed the Bechdel test and had a domestic (2013 USD) gross product of \$25,682,380. @tbl-variables details the variables and their descriptions.
 
 ```{r}
 #| echo: false
@@ -92,7 +92,7 @@ kable(variables)
 
 ## Exploratory Analysis
 
-From our newly wrangled data, created data visualizations and summary statistics for our data set. @fig-DomgrossHist represents the distribution of Domestic Gross (in 2013 USD) across all 1,776 movies in our data set. There is a heavy right-skew and indicates that the most likely domestic gross of a movie from this dataset is around \$80 million. 
+From our newly wrangled data, we created data visualizations and summary statistics for our dataset. @fig-DomgrossHist represents the distribution of Domestic Gross (in 2013 USD) across all 1,776 movies in our dataset. There is a heavy right-skew and indicates that the most likely domestic gross of a movie from this dataset is around \$80 million. 
 
 ```{r}
 #| echo: false
@@ -155,7 +155,7 @@ ggplot(
   )
 ```
 
-We summarized the count of movies that passed and failed the Bechdel Test from 1970 to 2013. @tbl-btest-summary shows the count of movies that passed and failed the test, the percentage out of 1,776, the mean domestic gross, the standard deviation, the median domestic gross, and the IQR (from @fig-boxplot). From our data set, 982 movies (55.3%) failed the Bechdel Test and 794 movies (44.7%) passed. Slightly more movies failed the Bechdel Test than passed from 1970 to 2013. The mean domestic gross for movies that failed the Bechdel Test is \$107,774,371 and the mean for movies that passed is \$79,591,919. Regarding the median, movies that failed the Bechdel test had a higher median of \$64,802,482 compared to \$46,277,749 for movies that passed. Movies that failed the Bechdel Test also had a greater variability in domestic gross with the middle 50% of revenues spanning an IQR of \$110,239,699, compared to a narrower IQR of $87,783,045 for movies that passed the Bechdel Test. The mean and the median suggest that films that fail the Bechdel test earned a higher domestic gross compared to movies that passed. 
+We summarized the count of movies that passed and failed the Bechdel Test from 1970 to 2013. @tbl-btest-summary shows the count of movies that passed and failed the test, the percentage out of 1,776, the mean domestic gross, the standard deviation, the median domestic gross, and the IQR (from @fig-boxplot). From our dataset, 982 movies (55.3%) failed the Bechdel Test and 794 movies (44.7%) passed. Slightly more movies failed the Bechdel Test than passed from 1970 to 2013. The mean domestic gross for movies that failed the Bechdel Test is \$107,774,371 and the mean for movies that passed is \$79,591,919. Regarding the median, movies that failed the Bechdel test had a higher median of \$64,802,482 compared to \$46,277,749 for movies that passed. Movies that failed the Bechdel Test also had a greater variability in domestic gross with the middle 50% of revenues spanning an IQR of \$110,239,699, compared to a narrower IQR of $87,783,045 for movies that passed the Bechdel Test. The mean and the median suggest that films that fail the Bechdel test earned a higher domestic gross compared to movies that passed. 
 
 ```{r}
 #| echo: false
@@ -303,10 +303,10 @@ There are a few limitations to consider when interpreting our results. In our da
 
 Secondly, our study focused on domestic gross, which measures total revenue rather than the net profit which is adjusted by cost of making the film, meaning a high-grossing film that fails the Bechdel Test could still be less profitable than a lower-budget film that passes. Furthermore, we did not take into account the variables for total worldwide profit of a movie, limiting our study to just the region of the US, and different conclusions could be explored for a world audience.
 
-Lastly, our dataset only includes movies released up to 2013, so it does not capture the years from 2014-2026. As time goes on, it is clear that there are more popular movies with women leads, women directors, women producers, and movies that cater towards female audiences. Our data set is not representative of the current time, but rather a snapshot of 1970-2013. Our study also does not take into account that movie studios often allocate production and marketing budgets to male-led action blockbusters and franchises that are more likely to fail the Bechdel Test.
+Lastly, our dataset only includes movies released up to 2013, so it does not capture the years from 2014-2026. As time goes on, it is clear that there are more popular movies with women leads, women directors, women producers, and movies that cater towards female audiences. Our dataset is not representative of the current time, but rather a snapshot of 1970-2013. Our study also does not take into account that movie studios often allocate production and marketing budgets to male-led action blockbusters and franchises that are more likely to fail the Bechdel Test.
 
 ## Further Questions
-The next steps from our conclusion might be an investigation of why movies that passed the Bechdel Test had a lesser average gross compared to movies that failed the test between 1970 and 2013. Future analyses could incorporate the original dataset's production budget, to see if a movie's production budget (in 2013 USD) has any relationship to domestic gross (in 2013 USD). @fig-scatter is a scatterplot showing the relationship between the inflation-adjusted production budget and domestic (US) inflation-adjusted gross for movies released between 1970-2013. While the passing and failing films cluster a lot below a \$100 million budget, movies that fail the Bechdel Test generally appear more frequently for budgets above \$100 million and gross more than \$500 million. This suggests that production budget affects a variable we used in our research because there could be a linear relationship between production budget and domestic gross. The production budget can also be used to compare the net revenue, to see if films that pass the test are actually more profitable per dollar spent than higher budget movies that fail the test, by subtracting the domestic gross by the production budget.
+The next steps from our conclusion might be an investigation of why movies that passed the Bechdel Test had a lesser average gross compared to movies that failed the test between 1970 and 2013. Future analyses could incorporate the original dataset's production budget, to see if a movie's production budget (in 2013 USD) has any relationship to domestic gross (in 2013 USD). @fig-scatter is a scatterplot showing the relationship between the inflation-adjusted production budget and domestic (US) inflation-adjusted gross for movies released between 1970-2013. While the passing and failing films cluster a lot below a \$100 million budget, movies that fail the Bechdel Test generally appear more frequently for budgets above \$100 million and gross more than \$500 million. This suggests that production budget affects a variable we used in our research because there could be a relationship between production budget and domestic gross. The production budget can also be used to compare the net revenue, to see if films that pass the test are actually more profitable per dollar spent than higher budget movies that fail the test, by subtracting the domestic gross by the production budget.
 
 ```{r}
 #| echo: false
@@ -337,7 +337,7 @@ ggplot(data = Bechdel_data, aes(x = budget_2013, y = domgross_2013, color = bina
   theme_minimal()
 ```
 
-An additional visualization was created because we were interested in seeing how the number of movies passing changed through the four decades. @fig-baryear shows side-by-side bar plots displaying the annual count of movies released between 1970 and 2013 grouped by their Bechdel Test status. Overall, the number of movies recorded in the dataset increase by a lot, as you can see not even 40 total movies were tested before 1996, then there is a large influx of movies produced in total as time goes on. This is worth noting because the recent decades will be more representative of our data set than older movies. While the number of movies passing the Bechdel Test grow as the general trend of movies being released increases, it seems that generally movies that fail the Bechdel Test outnumber the passing movies in the majority of the years. It would be interesting to investigate in the future how the popularity of the Bechdel test after its inception in 1985[@filmlifestyle] could contribute to the volume of movies passing the test due to increased awareness of representation. 
+An additional visualization was created because we were interested in seeing how the number of movies passing changed through the four decades. @fig-baryear shows side-by-side bar plots displaying the annual count of movies released between 1970 and 2013 grouped by their Bechdel Test status. Overall, the number of movies recorded in the dataset increase by a lot, as you can see not even 40 total movies were tested before 1996, then there is a large influx of movies produced in total as time goes on. This is worth noting because the recent decades will be more representative of our dataset than older movies. While the number of movies passing the Bechdel Test grow as the general trend of movies being released increases, it seems that generally movies that fail the Bechdel Test outnumber the passing movies in the majority of the years. It would be interesting to investigate in the future how the popularity of the Bechdel test after its inception in 1985[@filmlifestyle] could contribute to the volume of movies passing the test due to increased awareness of representation. 
 
 ```{r}
 #| echo: false
