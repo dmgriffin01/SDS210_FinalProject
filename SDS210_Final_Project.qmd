@@ -317,7 +317,7 @@ visualise(t_dist) +
   shade_p_value(obs_stat = t, direction = "both")
 ```
 
-We constructed a 95% confidence interval for $\mu_{\text{pass}} - \mu_{\text{fail}}$, which spans from $-\$39.53$ million to $-\$16.83$ million. We are 95% confident that, on average, movies that pass the Bechdel Test earn between \$16.83 million and \$39.53 million less in domestic box office gross than movies that fail the test. Because this entire confidence interval is below the value of zero, the confidence interval supports our conclusion from the *t*-test.
+We constructed a 95% confidence interval which spans from $-\$39.53$ million to $-\$16.83$ million. So, we are 95% confident that, on average, movies that pass the Bechdel Test earn between \$16.83 million and \$39.53 million less in domestic gross than movies that fail the test. Because the confidence interval excludes zero, the confidence interval supports our conclusion from the *t*-test.
 
 ```{r}
 #| echo: false
