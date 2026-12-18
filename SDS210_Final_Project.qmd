@@ -1,5 +1,5 @@
 ---
-title: "Movies and the Bechdel Test"
+title: "Movies, Money, and the Bechdel Test"
 author: 
   - "Dahlia Griffin"
   - "Ruthie Harkins"
