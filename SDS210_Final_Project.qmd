@@ -90,7 +90,39 @@ kable(variables)
 
 ## Exploratory Analysis
 
-From our newly wrangled data, we wanted to create some data visualizations to better familiarize us with our data set. First, we summarized the count of movies that passed and failed the Bechdel Test from 1970 to 2013, then further calculated the percentage out of 1,776, and the mean domestic gross for the fail/pass groups in @tbl-btest-summary. From our data, 982 movies (55.3%) failed the Bechdel Test and 794 movies (44.7%) passed. Slightly more movies failed the Bechdel Test than passed from 1970 to 2013. The mean domestic gross for movies that failed the Bechdel Test is \$107,774,371 and the mean for movies that passed is \$79,591,919. At first glance, it seems that the movies that fail the Bechdel Test have a higher mean domestic gross. It is worth visualizing the distributions of the pass/fail groups too.
+From our newly wrangled data, we wanted to create some data visualizations to better familiarize us with our data set. 
+
+EDIT EDIT We are interested in the mean as a central tendency and how/if the distribution would be noticibly different for sorted by PASS/FAIL
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| label: fig-DomgrossHist
+#| fig-cap: "A Histogram recording the Domestic Gross frequency across all movies"
+
+ggplot(
+  data = Bechdel_data,
+  mapping = aes(
+    x = domgross_2013
+  )
+) + 
+  geom_histogram(bins = 40, color = "white", fill = "violetred4")+
+  labs(
+    x = "Domestic Gross (2013 USD)",
+    y = "Count"
+
+  ) + 
+theme_minimal()+
+    theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  ) + 
+  scale_x_continuous(
+    name = "Domestic Gross (2013 USD)",
+    labels = scales::label_number(scale = 1e-6, suffix = "M")
+  ) 
+```
+
+We summarized the count of movies that passed and failed the Bechdel Test from 1970 to 2013, then further calculated the percentage out of 1,776, and the mean domestic gross for the fail/pass groups in @tbl-btest-summary. From our data, 982 movies (55.3%) failed the Bechdel Test and 794 movies (44.7%) passed. Slightly more movies failed the Bechdel Test than passed from 1970 to 2013. The mean domestic gross for movies that failed the Bechdel Test is \$107,774,371 and the mean for movies that passed is \$79,591,919. At first glance, it seems that the movies that fail the Bechdel Test have a higher mean domestic gross. It is worth visualizing the distributions of the pass/fail groups too.
 
 ```{r}
 #| echo: false
@@ -196,68 +228,6 @@ ggplot(
   theme_minimal()+
     theme(
     axis.text.x = element_text(angle = 45, hjust = 1)
-  )
-```
-
-# MAY I DELETE? 
-
-For the next two figures was interested in the mean as a central tendency and how/if the distribution would be noticibly different for sorted by PASS/FAIL
-```{r}
-#| echo: false
-#| message: false
-#| warning: false
-#| label: fig-DomgrossHist
-#| fig-cap: "A Histogram recording the Domestic Gross frequency across all movies"
-
-ggplot(
-  data = Bechdel_data,
-  mapping = aes(
-    x = domgross_2013
-  )
-) + 
-  geom_histogram(bins = 40, color = "white", fill = "violetred4")+
-  labs(
-    x = "Domestic Gross (2013 USD)",
-    y = "Count"
-
-  ) + 
-theme_minimal()+
-    theme(
-    axis.text.x = element_text(angle = 45, hjust = 1)
-  ) + 
-  scale_x_continuous(
-    name = "Domestic Gross (2013 USD)",
-    labels = scales::label_number(scale = 1e-6, suffix = "M")
-  ) 
-```
-
-```{r}
-#| echo: false
-#| message: false
-#| warning: false
-#| label: fig-grosshistBin
-#| fig-cap: "A Histogram recording the Domestic Gross frequency for each Bechdel test Status"
-
-ggplot(
-  data = Bechdel_data,
-  mapping = aes(
-    x = domgross_2013,
-    fill = binary 
-  )
-) + 
-  geom_histogram(bins = 40, color = "white") +
-  labs(
-    x = "Domestic Gross (2013 USD)",
-    y = "Count"
-  ) + 
-  theme_minimal()+
-    theme(
-    axis.text.x = element_text(angle = 45, hjust = 1)
-  ) + 
-  facet_wrap(~binary)+
-  scale_x_continuous(
-    name = "Domestic Gross (2013 USD)",
-    labels = scales::label_number(scale = 1e-6, suffix = "M")
   )
 ```
 
