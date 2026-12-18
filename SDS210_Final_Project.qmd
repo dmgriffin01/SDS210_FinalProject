@@ -254,7 +254,7 @@ ggplot(
 # Results
 
 ## Model Analysis For a Two Sample T-test
-We chose the Two Sample *t*-test because our explanatory variable is a binary categorical variable and our outcome variable is a numeric variable, and our research question involves comparing a difference in means. While the strong right-skew of the distributions of domestic gross for both the failing and passing groups seen in @fig-boxplot may influence the sample means, our large sample sizes of 982 for movies that fail the Bechdel Test and 794 movies that pass the Bechdel Test (shown in @tbl-btest-summary) allow us to proceed with a Two Sample *t*-test (Normality assumption in Discussion/Conclusion). 
+We chose the Two Sample *t*-test because our explanatory variable is a binary categorical variable (`binary`) and our outcome variable is a numeric variable (`domgross_2013`), and our research question involves comparing a difference in means. While the strong right-skew of the distributions of domestic gross for both the failing and passing groups seen in @fig-boxplot may influence the sample means, our large sample sizes of 982 for movies that fail the Bechdel Test and 794 movies that pass the Bechdel Test (shown in @tbl-btest-summary) allow us to proceed with a Two Sample *t*-test (Normality assumption in Discussion/Conclusion). 
 
 ### Choosing Hypothesis
 **Null Hypothesis**
@@ -343,31 +343,65 @@ kable(t_stats)
 
 
 ### Creating the Null Distribution
-Since we're performing a two-sample t-test, our null distribution will be a t-distribution.
+We are performing a two-sample *t*-test, so our null distribution will be a t-distribution. @fig-visual-t-dist shows when assuming the null hypothesis is true, our null distribution is a t-distribution with 1757 degrees of freedom. 
+
 ```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| label: fig-visual-t-dist
+
 t_dist <- Bechdel_data |>
   specify(formula = domgross_2013 ~ binary) |>
   assume(distribution = "t")
 
-t_dist
-
 visualise(t_dist)
 ```
-This gives us a null distrbution that is in the shape of a t-distribution with 1757 degrees of freedom.
 
 ### Finding Our P-value
 
-We are looking for the probability of observing a t-value as extreme as t = |4.87| assuming the null hypothesis is true.
+We are looking for the probability of observing a t-value as extreme as t = |4.87| assuming the null hypothesis is true. This yields a p-value of p = 0.00000123. @fig-visual-pvalue shows the theoretical t-null distribution plot with the observed test statistic of -4.87 marked in red.
 
 ```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| output: false
+
 t_dist |>
   get_p_value(obs_stat = t, direction = "both")
+
+```
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| label: fig-visual-pvalue
 
 visualise(t_dist) +
   shade_p_value(obs_stat = t, direction = "both")
 ```
 
-Our p-value is 0.00000123 which means our t-statistic is extremely unlikely if our null hypothesis is true.
+Because our p-value of 0.00000123 is much less than our significance level of $\alpha$ = 0.05, we reject the null hypothesis that there is no difference between the average domestic (US) gross for movies that pass the Bechdel Test and the average domestic (US) gross for movies that do not pass the Bechdel Test. Therefore, we have evidence from the *t*-test that there is a statistically significant difference in the mean domestic (US) inflation-adjusted gross between movies that pass the Bechdel Test and movies that fail it between 1970 and 2013. 
+
+### Confidence Interval Corroborates Result of *t*-test 
+We calculated the confidence interval using the `infer` package as well, and we got a 95% confidence interval of [-39,531,870, -16,833,035]. This means we are 95% confident that the true mean domestic (US) inflation-adjusted gross for movies that pass the Bechdel Test is between \$39.53 million and \$16.83 million lower than for movies that fail the test. 
+
+```{r}
+
+
+diff_in_means <- Bechdel_data |>
+  specify(domgross_2013 ~ binary) |>
+  calculate(stat = "diff in means", order = c("PASS", "FAIL"))
+
+ci_theoretical <- Bechdel_data |>
+  specify(domgross_2013 ~ binary) |>
+  assume(distribution = "t") |>
+  get_confidence_interval(level = 0.95, point_estimate = diff_in_means)
+```
+
+Because the entire confidence interval falls below zero, this means that the null hypothesis value of 0 falls outside our range of plausible values for the true difference in average domestic gross. Thus, the confidence interval supports our conclusion from the p-value, that we reject the null hypothesis, and thus we have strong statistical evidence that movies that passed the Bechdel Test have significantly lower average domestic gross than movies that failed the test between 1970 and 2013. 
 
 # Discussion/Conclusion
 
