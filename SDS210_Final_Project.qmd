@@ -99,7 +99,7 @@ From our newly wrangled data, we wanted to create some data visualizations to be
 #| message: false
 #| warning: false
 #| label: fig-DomgrossHist
-#| fig-cap: "A Histogram recording the Domestic Gross frequency across all movies"
+#| fig-cap: "A Histogram showing the Domestic Gross(USD 2013) distribution across all movies"
 
 ggplot(
   data = Bechdel_data,
@@ -181,40 +181,10 @@ bechdel_summary <- Bechdel_data |>
 kable(bechdel_summary, align =c("l", "r", "r", "r", "r", "r"))
 ```
 
-An additional visualization was created because we were interested in seeing how the number of movies passing changed through the four decades. @fig-baryear shows side-by-side bar plots displaying the annual count of movies released between 1970 and 2013 grouped by their Bechdel Test status. Overall, the number of movies recorded in the dataset increase by a lot, as you can see not even 40 total movies were tested before 1996, then there is a large influx of movies produced in total as time goes on. This is worth noting because the recent decades will be more representative of our data set than older movies. While the number of movies passing the Bechdel Test grow as the general trend of movies being released increases, it seems that generally movies that fail the Bechdel Test outnumber the passing movies in the majority of the years. 
-
-```{r}
-#| echo: false
-#| message: false
-#| warning: false
-#| label: fig-baryear
-#| fig-cap: "A bar plot representing the number of movies from each year and their Bechdel Test Status"
-#| column: page
-#| fig-width: 12
-#| fig-height: 6
-
-ggplot(
-  data = Bechdel_data,
-  mapping = aes(
-    x = year,
-    fill = binary
-  )
-) + 
-  geom_bar(position = "dodge")+
-  labs(
-    x = "Movie release year",
-    y = "Number of movies",
-    fill = "Bechdel Test Result"
-  ) + 
-  theme_minimal()+
-    theme(
-    axis.text.x = element_text(angle = 45, hjust = 1)
-  )
-```
 
 # Results
 
-## Welch's Two Sample *t*-test
+
 To evaluate whether the observed difference in mean domestic (US) inflation-adjusted box office gross between films that pass and fail the Bechdel Test reflects a true population difference rather than random chance, we conducted a two-tailed Welch's two-sample *t*-test at a significance level of $\alpha$ = 0.05. A two-sample *t*-test is appropriate because our explanatory variable is binary categorical, our outcome variable is continuous numeric, and our research question compares group means. Although the domestic gross distributions are heavily right-skewed (@fig-boxplot), our large sample sizes justify the use of a *t*-based test (full assumption checks are detailed in the Appendix).
 
 ```{r}
@@ -291,8 +261,12 @@ t_dist |>
 #| message: false
 #| warning: false
 #| output: false
+#| label: fig-tdistribution
+#| tbl-cap: "T-distribution with p-value(red) shaded"
 
-#visualise p-value on t-dist
+#shading in significance level and p value
+
+
 
 visualise(t_dist) +
   shade_p_value(obs_stat = t, direction = "both")
@@ -362,6 +336,38 @@ ggplot(data = Bechdel_data, aes(x = budget_2013, y = domgross_2013, color = bina
   ) +
   theme_minimal()
 ```
+
+An additional visualization was created because we were interested in seeing how the number of movies passing changed through the four decades. @fig-baryear shows side-by-side bar plots displaying the annual count of movies released between 1970 and 2013 grouped by their Bechdel Test status. Overall, the number of movies recorded in the dataset increase by a lot, as you can see not even 40 total movies were tested before 1996, then there is a large influx of movies produced in total as time goes on. This is worth noting because the recent decades will be more representative of our data set than older movies. While the number of movies passing the Bechdel Test grow as the general trend of movies being released increases, it seems that generally movies that fail the Bechdel Test outnumber the passing movies in the majority of the years. It would be interesting to investigate in the future how the popularity of the Bechdel test after its inception in 1985[@filmlifestyle] could contribute to the volume of movies passing the test due to increased awareness of representation. 
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| label: fig-baryear
+#| fig-cap: "A bar plot representing the number of movies from each year and their Bechdel Test Status"
+#| column: page
+#| fig-width: 12
+#| fig-height: 6
+
+ggplot(
+  data = Bechdel_data,
+  mapping = aes(
+    x = year,
+    fill = binary
+  )
+) + 
+  geom_bar(position = "dodge")+
+  labs(
+    x = "Movie release year",
+    y = "Number of movies",
+    fill = "Bechdel Test Result"
+  ) + 
+  theme_minimal()+
+    theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+```
+
 
 # Appendix
 
@@ -460,6 +466,7 @@ We are performing a two-sample *t*-test, so our null distribution will be a t-di
 #| message: false
 #| warning: false
 #| label: fig-visual-t-dist
+#| fig-cap: "Null distribution represented by a t-distribution with 1757 degrees of freedom"
 
 t_dist <- Bechdel_data |>
   specify(formula = domgross_2013 ~ binary) |>
@@ -488,9 +495,12 @@ t_dist |>
 #| message: false
 #| warning: false
 #| label: fig-visual-pvalue
+#| fig-cap: "Null distribution with P-value(red) and Significance Level(blue) shaded "
+
+t_crit <- qt(1 - 0.05 / 2, df = 1757)
 
 visualise(t_dist) +
-  shade_p_value(obs_stat = t, direction = "both")
+  shade_p_value(obs_stat = t, direction = "both") + shade_p_value(obs_stat = t_crit, direction = "both", color = "transparent", fill = "blue") 
 ```
 
 ### Confidence Interval Corroborates Result of *t*-test 
@@ -509,6 +519,7 @@ ci_theoretical <- Bechdel_data |>
   specify(domgross_2013 ~ binary) |>
   assume(distribution = "t") |>
   get_confidence_interval(level = 0.95, point_estimate = diff_in_means)
+
 
 ```
 
