@@ -86,7 +86,7 @@ kable(variables)
 
 ## Exploratory Analysis
 
-From our newly wrangled data, we wanted to create some data visualizations to better familiarize us with our data set. First, we summarized the count of movies that passed and failed the Bechdel Test from 1970 to 2013, then further calculated the percentage out of 1,776, and the median domestic gross for the pass/fail groups in @tbl-btest-summary. From our data, 982 movies (55.3%) failed the Bechdel Test and 794 movies (44.7%) passed. Slightly more movies failed the Bechdel Test than passed from 1970 to 2013. The mean domestic gross for movies that failed the Bechdel Test is \$107,774,371 and the mean for movies that passed is \$79,591,919. At first glance, it seems that the movies that fail the Bechdel Test have a higher mean domestic gross. It is worth visualizing the distributions of the pass/fail groups too.
+From our newly wrangled data, we wanted to create some data visualizations to better familiarize us with our data set. First, we summarized the count of movies that passed and failed the Bechdel Test from 1970 to 2013, then further calculated the percentage out of 1,776, and the median domestic gross for the fail/pass groups in @tbl-btest-summary. From our data, 982 movies (55.3%) failed the Bechdel Test and 794 movies (44.7%) passed. Slightly more movies failed the Bechdel Test than passed from 1970 to 2013. The mean domestic gross for movies that failed the Bechdel Test is \$107,774,371 and the mean for movies that passed is \$79,591,919. At first glance, it seems that the movies that fail the Bechdel Test have a higher mean domestic gross. It is worth visualizing the distributions of the pass/fail groups too.
 
 ```{r}
 #| echo: false
@@ -156,9 +156,8 @@ bechdel_summary <- Bechdel_data |>
 kable(bechdel_summary)
 ```
 
+An additional visualization was created because we were interested in seeing how the number of movies passing changed through the four decades. @fig-baryear shows side-by-side bar plots displaying the annual count of movies released between 1970 and 2013 grouped by their Bechdel Test status. Overall, the number of movies recorded in the dataset increase by a lot, as you can see not even 40 total movies were tested before 1996, then there is a large influx of movies produced in total as time goes on. This is worth noting because the recent decades will be more representative of our data set than older movies. While the number of movies passing the Bechdel Test grow as the general trend of movies being released increases, it seems that generally movies that fail the Bechdel Test outnumber the passing movies in the majority of the years. 
 
-
-Was interested in seeing how the number of movies passing changed with the year
 ```{r}
 #| echo: false
 #| label: fig-baryear
@@ -186,6 +185,7 @@ ggplot(
   )
 ```
 
+# MAY I DELETE? 
 
 For the next two figures was interested in the mean as a central tendency and how/if the distribution would be noticibly different for sorted by PASS/FAIL
 ```{r}
@@ -243,13 +243,10 @@ ggplot(
   )
 ```
 
-
-
-
 # Results
 
 ## Model Analysis For a Two Sample T-test
-We chose the Two Sample *t*-test because our explanatory variable is a binary categorical variable and our outcome variable is a numeric variable, and our research question involves comparing a difference in means.
+We chose the Two Sample *t*-test because our explanatory variable is a binary categorical variable and our outcome variable is a numeric variable, and our research question involves comparing a difference in means. While the strong right-skew of the distributions of domestic gross for both the failing and passing groups seen in @fig-boxplot may influence the sample means, our large sample sizes of 982 for movies that fail the Bechdel Test and 794 movies that pass the Bechdel Test (shown in @tbl-btest-summary) allow us to proceed with a Two Sample *t*-test (Normality assumption in Discussion/Conclusion). 
 
 ### Choosing Hypothesis
 **Null Hypothesis**
