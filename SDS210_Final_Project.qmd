@@ -112,6 +112,8 @@ kable(bechdel_summary, align =c("l", "r", "r", "r", "r"))
 
 ```{r}
 #| echo: false
+#| message: false
+#| warning: false
 #| label: fig-boxplot
 #| fig-cap: "Box plots illustrating the distribution of Domestic Gross (in 2013 USD) and Bechdel Test Results"
 
@@ -160,6 +162,8 @@ An additional visualization was created because we were interested in seeing how
 
 ```{r}
 #| echo: false
+#| message: false
+#| warning: false
 #| label: fig-baryear
 #| fig-cap: "A bar plot representing the number of movies from each year and their Bechdel Test Status"
 #| column: page
@@ -190,6 +194,8 @@ ggplot(
 For the next two figures was interested in the mean as a central tendency and how/if the distribution would be noticibly different for sorted by PASS/FAIL
 ```{r}
 #| echo: false
+#| message: false
+#| warning: false
 #| label: fig-DomgrossHist
 #| fig-cap: "A Histogram recording the Domestic Gross frequency across all movies"
 
@@ -217,6 +223,8 @@ theme_minimal()+
 
 ```{r}
 #| echo: false
+#| message: false
+#| warning: false
 #| label: fig-grosshistBin
 #| fig-cap: "A Histogram recording the Domestic Gross frequency for each Bechdel test Status"
 
@@ -257,7 +265,7 @@ $$H_0: \mu_{pass} - \mu_{fail} = 0$$
 There is a difference between the average domestic (US) gross product for movies that pass the Bechdel Test and the average domestic (US) gross product for movies that do not pass the Bechdel Test entire population of movies.
 
 $$H_A: \mu_{pass} - \mu_{fail} \ne 0$$
-Next we will decided the rejection region.
+
 
 ### Rejection Region
 
@@ -265,34 +273,73 @@ Our rejection region will be two tailed since it is possible for there to be bot
 
 ### Calculating the Test Statistic
 
-Since were using the t-value as our test statistic, we will need to have the means, standard deviations, and size of the two groups to calculate the t-value for our difference in means.
+Since were using the t-value as our test statistic, we will need to have the means, variances, and size of the two groups to calculate the t-value for our difference in means. We computed the t-statistic manually in R using summary statistics in @tbl-tstatmanual and the formula
+
+$$t= \frac{(\bar{x}_A - \bar{x}_B) - (\mu_A - \mu_B)}{\sqrt{\frac{s^2_A}{n_A}+\frac{s^2_B}{n_B}}}$$
+where: 
+
+- $\bar{x}_A-\bar{x}_B$is the difference in sample means between Group A and Group B
+
+- $\mu_A-\mu_B$is the difference in population means between Group A and Group B, *assuming the Null hypothesis is true.*
+
+- $s^2_A$ and $s^2_B$ are sample variances of Group A and Group B, respectively
+
+- $n_A$ and $n_B$ are the number of observations in Group A and Group B, respectively
 
 ```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| label: tbl-tstatmanual
+#| tbl-cap: "Summary Statistics Used for Manual Calculation of t-statistic"
+
 Bechdel_data |>
   group_by(binary) |>
   summarize(avg_domgross = mean(domgross_2013),
             var_domgross = var(domgross_2013),
             n_movies = n()
-            )
+            ) |> 
+  kable()
+```
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
 
 diff_in_means <-  79591919 - 107774371
 std_error_of_diff <- sqrt( (1.98e16 / 982) + (1.06e16 / 794) )
 t <- diff_in_means / std_error_of_diff
-t
 ```
 
-
-Checking the work with infer:
 ```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
 library(infer)
 t_stat <- Bechdel_data |>
   specify(formula =  domgross_2013 ~ binary) |>
   hypothesise(null = "point", mu = 0) |>
   calculate(stat = "t", order = c("PASS", "FAIL"))
-
-t_stat
 ```
-We will use this t-statistic to help evaluate the null hypothesis and measure within the null distribution how likely it is for this t-statistic to occur.
+
+@tbl-tstat shows the manual t-statistic we calculated compared to the t-statistic calculated by the `infer` package in R. The t-statistic values agree with each other, showing a rounded t-value of -4.87. The t-value means the average domestic box office gross for movies that passed the Bechdel Test is 4.87 standard errors less than the average for movies that failed the Bechdel Test. We will use this t-statistic to help evaluate the null hypothesis and measure within the null distribution how likely it is for this t-statistic to occur.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| label: tbl-tstat
+#| tbl-cap: "T-Statistic Calculation by Hand and Using Infer Package"
+
+t_stats <- tibble(
+  Method = c("Manual", "Infer Package"),
+  `t statistic` = c("-4.868237", "-4.87"),
+)
+
+kable(t_stats)
+```
 
 
 ### Creating the Null Distribution
@@ -306,11 +353,11 @@ t_dist
 
 visualise(t_dist)
 ```
-This give us a null distrbution that is in the shape of a t-distribution with 1757 degrees of freedom.
+This gives us a null distrbution that is in the shape of a t-distribution with 1757 degrees of freedom.
 
 ### Finding Our P-value
 
-We are looking for the probability of observing a t-value as extreme as 4.87 assuming the null hypothesis is true.
+We are looking for the probability of observing a t-value as extreme as t = |4.87| assuming the null hypothesis is true.
 
 ```{r}
 t_dist |>

@@ -2631,7 +2631,7 @@ Figure 4: A Histogram recording the Domestic Gross frequency for each Bechdel t
 <h3 class="anchored" data-anchor-id="choosing-hypothesis">Choosing Hypothesis</h3>
 <p><strong>Null Hypothesis</strong> There is no difference between the average domestic (US) gross for movies that pass the Bechdel Test and the average domestic (US) gross for movies that do not pass the Bechdel Test.</p>
 <p><span class="math display">\[H_0: \mu_{pass} - \mu_{fail} = 0\]</span> <strong>Alternate Hypothesis</strong> There is a difference between the average domestic (US) gross product for movies that pass the Bechdel Test and the average domestic (US) gross product for movies that do not pass the Bechdel Test entire population of movies.</p>
-<p><span class="math display">\[H_A: \mu_{pass} - \mu_{fail} \ne 0\]</span> Next we will decided the rejection region.</p>
+<p><span class="math display">\[H_A: \mu_{pass} - \mu_{fail} \ne 0\]</span></p>
 </section>
 <section id="rejection-region" class="level3">
 <h3 class="anchored" data-anchor-id="rejection-region">Rejection Region</h3>
@@ -2639,63 +2639,97 @@ Figure 4: A Histogram recording the Domestic Gross frequency for each Bechdel t
 </section>
 <section id="calculating-the-test-statistic" class="level3">
 <h3 class="anchored" data-anchor-id="calculating-the-test-statistic">Calculating the Test Statistic</h3>
-<p>Since were using the t-value as our test statistic, we will need to have the means, standard deviations, and size of the two groups to calculate the t-value for our difference in means.</p>
+<p>Since were using the t-value as our test statistic, we will need to have the means, variances, and size of the two groups to calculate the t-value for our difference in means. We computed the t-statistic manually in R using summary statistics in <a href="#tbl-tstatmanual" class="quarto-xref">Table 4</a> and the formula</p>
+<p><span class="math display">\[t= \frac{(\bar{x}_A - \bar{x}_B) - (\mu_A - \mu_B)}{\sqrt{\frac{s^2_A}{n_A}+\frac{s^2_B}{n_B}}}\]</span> where:</p>
+<ul>
+<li><p><span class="math inline">\(\bar{x}_A-\bar{x}_B\)</span>is the difference in sample means between Group A and Group B</p></li>
+<li><p><span class="math inline">\(\mu_A-\mu_B\)</span>is the difference in population means between Group A and Group B, <em>assuming the Null hypothesis is true.</em></p></li>
+<li><p><span class="math inline">\(s^2_A\)</span> and <span class="math inline">\(s^2_B\)</span> are sample variances of Group A and Group B, respectively</p></li>
+<li><p><span class="math inline">\(n_A\)</span> and <span class="math inline">\(n_B\)</span> are the number of observations in Group A and Group B, respectively</p></li>
+</ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Bechdel_data <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(binary) <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">avg_domgross =</span> <span class="fu">mean</span>(domgross_2013),</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">var_domgross =</span> <span class="fu">var</span>(domgross_2013),</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">n_movies =</span> <span class="fu">n</span>()</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>            )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 4
-  binary avg_domgross var_domgross n_movies
-  &lt;chr&gt;         &lt;dbl&gt;        &lt;dbl&gt;    &lt;int&gt;
-1 FAIL     107774371.      1.98e16      982
-2 PASS      79591919.      1.06e16      794</code></pre>
+<div id="tbl-tstatmanual" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tstatmanual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 4: Summary Statistics Used for Manual Calculation of t-statistic
+</figcaption>
+<div aria-describedby="tbl-tstatmanual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">binary</th>
+<th style="text-align: right;">avg_domgross</th>
+<th style="text-align: right;">var_domgross</th>
+<th style="text-align: right;">n_movies</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">FAIL</td>
+<td style="text-align: right;">107774371</td>
+<td style="text-align: right;">1.981083e+16</td>
+<td style="text-align: right;">982</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PASS</td>
+<td style="text-align: right;">79591919</td>
+<td style="text-align: right;">1.056909e+16</td>
+<td style="text-align: right;">794</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>diff_in_means <span class="ot">&lt;-</span>  <span class="dv">79591919</span> <span class="sc">-</span> <span class="dv">107774371</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>std_error_of_diff <span class="ot">&lt;-</span> <span class="fu">sqrt</span>( (<span class="fl">1.98e16</span> <span class="sc">/</span> <span class="dv">982</span>) <span class="sc">+</span> (<span class="fl">1.06e16</span> <span class="sc">/</span> <span class="dv">794</span>) )</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> diff_in_means <span class="sc">/</span> std_error_of_diff</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>t</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] -4.868237</code></pre>
+</div>
+</figure>
 </div>
 </div>
-<p>Checking the work with infer:</p>
+<p><a href="#tbl-tstat" class="quarto-xref">Table 5</a> shows the manual t-statistic we calculated compared to the t-statistic calculated by the <code>infer</code> package in R. The t-statistic values agree with each other, showing a rounded t-value of -4.87. The t-value means the average domestic box office gross for movies that passed the Bechdel Test is 4.87 standard errors less than the average for movies that failed the Bechdel Test. We will use this t-statistic to help evaluate the null hypothesis and measure within the null distribution how likely it is for this t-statistic to occur.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(infer)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>t_stat <span class="ot">&lt;-</span> Bechdel_data <span class="sc">|&gt;</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">specify</span>(<span class="at">formula =</span>  domgross_2013 <span class="sc">~</span> binary) <span class="sc">|&gt;</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hypothesise</span>(<span class="at">null =</span> <span class="st">&quot;point&quot;</span>, <span class="at">mu =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">calculate</span>(<span class="at">stat =</span> <span class="st">&quot;t&quot;</span>, <span class="at">order =</span> <span class="fu">c</span>(<span class="st">&quot;PASS&quot;</span>, <span class="st">&quot;FAIL&quot;</span>))</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>t_stat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Response: domgross_2013 (numeric)
-Explanatory: binary (factor)
-Null Hypothesi...
-# A tibble: 1 × 1
-   stat
-  &lt;dbl&gt;
-1 -4.87</code></pre>
+<div id="tbl-tstat" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tstat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 5: T-Statistic Calculation by Hand and Using Infer Package
+</figcaption>
+<div aria-describedby="tbl-tstat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">t statistic</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Manual</td>
+<td style="text-align: left;">-4.868237</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Infer Package</td>
+<td style="text-align: left;">-4.87</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-<p>We will use this t-statistic to help evaluate the null hypothesis and measure within the null distribution how likely it is for this t-statistic to occur.</p>
+</figure>
+</div>
+</div>
 </section>
 <section id="creating-the-null-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="creating-the-null-distribution">Creating the Null Distribution</h3>
 <p>Since we’re performing a two-sample t-test, our null distribution will be a t-distribution.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>t_dist <span class="ot">&lt;-</span> Bechdel_data <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">specify</span>(<span class="at">formula =</span> domgross_2013 <span class="sc">~</span> binary) <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assume</span>(<span class="at">distribution =</span> <span class="st">&quot;t&quot;</span>)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>t_dist</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>t_dist <span class="ot">&lt;-</span> Bechdel_data <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">specify</span>(<span class="at">formula =</span> domgross_2013 <span class="sc">~</span> binary) <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assume</span>(<span class="at">distribution =</span> <span class="st">&quot;t&quot;</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>t_dist</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>A T distribution with 1757 degrees of freedom.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">visualise</span>(t_dist)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">visualise</span>(t_dist)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -2704,22 +2738,22 @@ Null Hypothesi...
 </div>
 </div>
 </div>
-<p>This give us a null distrbution that is in the shape of a t-distribution with 1757 degrees of freedom.</p>
+<p>This gives us a null distrbution that is in the shape of a t-distribution with 1757 degrees of freedom.</p>
 </section>
 <section id="finding-our-p-value" class="level3">
 <h3 class="anchored" data-anchor-id="finding-our-p-value">Finding Our P-value</h3>
-<p>We are looking for the probability of observing a t-value as extreme as 4.87 assuming the null hypothesis is true.</p>
+<p>We are looking for the probability of observing a t-value as extreme as t = |4.87| assuming the null hypothesis is true.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>t_dist <span class="sc">|&gt;</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">get_p_value</span>(<span class="at">obs_stat =</span> t, <span class="at">direction =</span> <span class="st">&quot;both&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>t_dist <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">get_p_value</span>(<span class="at">obs_stat =</span> t, <span class="at">direction =</span> <span class="st">&quot;both&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 1
      p_value
        &lt;dbl&gt;
 1 0.00000123</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">visualise</span>(t_dist) <span class="sc">+</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">shade_p_value</span>(<span class="at">obs_stat =</span> t, <span class="at">direction =</span> <span class="st">&quot;both&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">visualise</span>(t_dist) <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">shade_p_value</span>(<span class="at">obs_stat =</span> t, <span class="at">direction =</span> <span class="st">&quot;both&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -2742,16 +2776,16 @@ Null Hypothesi...
 <h4 class="anchored" data-anchor-id="normality">Normality</h4>
 <p>To check for normality, we can look at the bootstrap distribution of the means for the two groups o see if the means are normally distributed.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">12</span>)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>BectPass <span class="ot">&lt;-</span> Bechdel_data <span class="sc">|&gt;</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(binary <span class="sc">==</span> <span class="st">&quot;PASS&quot;</span>)</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>bootstrapped_BectPass <span class="ot">&lt;-</span>BectPass <span class="sc">|&gt;</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">specify</span>(<span class="at">response=</span>domgross_2013) <span class="sc">|&gt;</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">generate</span>(<span class="at">reps=</span><span class="dv">1000</span>, <span class="at">type=</span><span class="st">&quot;bootstrap&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">calculate</span>(<span class="at">stat=</span><span class="st">&quot;mean&quot;</span>)</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="fu">visualize</span>(bootstrapped_BectPass)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">12</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>BectPass <span class="ot">&lt;-</span> Bechdel_data <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(binary <span class="sc">==</span> <span class="st">&quot;PASS&quot;</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>bootstrapped_BectPass <span class="ot">&lt;-</span>BectPass <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">specify</span>(<span class="at">response=</span>domgross_2013) <span class="sc">|&gt;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">generate</span>(<span class="at">reps=</span><span class="dv">1000</span>, <span class="at">type=</span><span class="st">&quot;bootstrap&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">calculate</span>(<span class="at">stat=</span><span class="st">&quot;mean&quot;</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">visualize</span>(bootstrapped_BectPass)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -2761,18 +2795,18 @@ Null Hypothesi...
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">12</span>)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>BectFail <span class="ot">&lt;-</span> Bechdel_data <span class="sc">|&gt;</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(binary <span class="sc">==</span> <span class="st">&quot;FAIL&quot;</span>)</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>bootstrapped_BectFail <span class="ot">&lt;-</span>BectFail <span class="sc">|&gt;</span></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">specify</span>(<span class="at">response=</span>domgross_2013) <span class="sc">|&gt;</span></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">generate</span>(<span class="at">reps=</span><span class="dv">1000</span>, <span class="at">type=</span><span class="st">&quot;bootstrap&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">calculate</span>(<span class="at">stat=</span><span class="st">&quot;mean&quot;</span>)</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="fu">visualize</span>(bootstrapped_BectFail) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">12</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>BectFail <span class="ot">&lt;-</span> Bechdel_data <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(binary <span class="sc">==</span> <span class="st">&quot;FAIL&quot;</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>bootstrapped_BectFail <span class="ot">&lt;-</span>BectFail <span class="sc">|&gt;</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">specify</span>(<span class="at">response=</span>domgross_2013) <span class="sc">|&gt;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">generate</span>(<span class="at">reps=</span><span class="dv">1000</span>, <span class="at">type=</span><span class="st">&quot;bootstrap&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">calculate</span>(<span class="at">stat=</span><span class="st">&quot;mean&quot;</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="fu">visualize</span>(bootstrapped_BectFail) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
