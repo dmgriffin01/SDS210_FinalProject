@@ -23,7 +23,7 @@ From this comic came the iconic set of Bechdel Test Rules that are used to help 
 
 ![Bechdel Test Rules Graphic: Two women... talk about... anything but men.](bechdel_test_graphic.png)
 
-While these rules are shockingly simple, they have been used over and over again to gain perspective to the point where entire online databases have been created evaluating movies and their Bechdel test score and feedback submitted by movie watchers and film fanatics [@btestscores]. Aside from important pop-culture conversations, we are curious if there is an economic impact associated with the Bechdel test score status and the amount of money a movie makes. If women feel like their gender is more represented in a movie, we hypothesize that they are more likely to want to watch that movie in theaters. The logic proceeds as follows, movies will make more money when they appeal to a larger audience.
+While these rules are shockingly simple, they have been used over and over again to gain perspective to the point where entire online databases have been created evaluating movies and their Bechdel test score and feedback submitted by movie watchers and film fanatics [@btestscores]. Aside from important pop-culture conversations, we are curious if there is an economic impact associated with the Bechdel test score status and the amount of money a movie makes. If women feel like their gender is more represented in a movie, we hypothesize that they are more likely to want to watch that movie in theaters. Then, movies that appeal to women will make more money when they appeal to a larger audience of both genders.
 
 Our data was retrieved from the ["fivethirtyeight" Github repository](https://github.com/fivethirtyeight/data/blob/master/bechdel/movies.csv). The data accompanied the article [The Dollar-And-Cents Case Against Hollywood's Exclusion of Women](https://fivethirtyeight.com/features/the-dollar-and-cents-case-against-hollywoods-exclusion-of-women/)[^2] [@hickey2014dollar] which examined 1,794 films released between 1970 and 2013 and includes variables of interest such as their respective Bechdel Test result, and domestic (US) gross in 2013 inflation adjusted dollars. This project aims to answer the question: Is there a statistically significant difference in the mean domestic (US) inflation-adjusted gross between movies that pass the Bechdel Test and movies that fail the Bechdel Test? 
 
@@ -52,7 +52,7 @@ library(tidyr)
 Bechdel_data <- read_sheet("https://docs.google.com/spreadsheets/d/12xXTpjqwY35HV5WcAZtIGxnLc8xmBD0hQPVZKR5njcY/edit?gid=1554984819#gid=1554984819")
 ```
 
-The original dataset has 15 variables for the 1,794 total movies recorded between 1970 and 2013. We filtered the raw data to include four variables. There is a detailed variable that specifies why a movie failed the Bechdel test with extra information about how it might have met one requirement, but not all three. Since our research question is only focused on strictly if a movie passed the Bechdel Test, we only want to include the binary categorical variable in the dataset telling us if it passed or failed the Bechdel Test. 
+The original dataset has 15 variables for the 1,794 total movies recorded between 1970 and 2013. We filtered the raw data to include four variables. A detailed variable exists that specifies why a movie failed the Bechdel test with extra information about how it might have met one requirement, but not all three. Since our research question is only focused on strictly if a movie passed the Bechdel Test, we only want to include the binary categorical variable of the dataset telling us if it passed or failed the Bechdel Test. 
 
 We also selected the domestic (US) gross in 2013 inflation adjusted dollars rather than the unadjusted domestic (US) gross values. We chose the inflation adjusted dollars because we can track the gross dollar amounts through the \~40 year span the data was collected, and account for the changing value of 1 US dollar over time. In that way it converts each movie's sales into a constant 2013 dollar amount for fair comparison over time. 
 
@@ -92,7 +92,7 @@ kable(variables)
 
 ## Exploratory Analysis
 
-From our newly wrangled data, we wanted to create some data visualizations to better familiarize us with our data set. @fig-DomgrossHist represents the distribution of Domestic Gross (in 2013 USD) across all 1,776 movies in our data set. There is a heavy right-skew and indicates that the most likely domestic gross of a movie from this dataset is around \$80 million. 
+From our newly wrangled data, created data visualizations and summary statistics for our data set. @fig-DomgrossHist represents the distribution of Domestic Gross (in 2013 USD) across all 1,776 movies in our data set. There is a heavy right-skew and indicates that the most likely domestic gross of a movie from this dataset is around \$80 million. 
 
 ```{r}
 #| echo: false
@@ -123,7 +123,7 @@ theme_minimal()+
   ) 
 ```
 
-@fig-boxplot compares the distribution of domestic gross (in 2013 USD) for the movies in our data that failed or passed the Bechdel Test. Both groups display a strong right skewed distribution like @fig-DomgrossHist. There are high domestic gross outliers in both groups surpassing 250 million US dollars. Each group is heavily impacted by this skewed behavior. Therefore, the median and interquartile range are better measures of the central tendency and spread of the typical domestic gross.
+@fig-boxplot compares the distribution of domestic gross (in 2013 USD) for the movies in our data that failed or passed the Bechdel Test. Both groups display a strong right skewed distribution like the total domestic gross distribution in @fig-DomgrossHist. There are high domestic gross outliers in both groups surpassing 250 million US dollars. Each group is heavily impacted by this skewed behavior. Therefore, the median and interquartile range are better measures of the central tendency and spread of the typical domestic gross.
 
 ```{r}
 #| echo: false
@@ -185,7 +185,7 @@ kable(bechdel_summary, align =c("l", "r", "r", "r", "r", "r"))
 # Results
 
 
-To evaluate whether the observed difference in mean domestic (US) inflation-adjusted box office gross between films that pass and fail the Bechdel Test reflects a true population difference rather than random chance, we conducted a two-tailed Welch's two-sample *t*-test at a significance level of $\alpha$ = 0.05. A two-sample *t*-test is appropriate because our explanatory variable is binary categorical, our outcome variable is continuous numeric, and our research question compares group means. Although the domestic gross distributions are heavily right-skewed (@fig-boxplot), our large sample sizes justify the use of a *t*-based test (full assumption checks are detailed in the Appendix).
+To evaluate whether the observed difference in mean domestic (US) inflation-adjusted box office gross between films that pass and fail the Bechdel Test reflects a true population difference, rather than random chance, we conducted a Welch's two-tailed two-sample *t*-test at a significance level of $\alpha$ = 0.05. The test is appropriate because our explanatory variable is binary categorical, our outcome variable is continuous numeric, and our research question compares group means. Although the domestic gross distributions are heavily right-skewed (@fig-boxplot), our large sample sizes justify the use of a *t*-based test (full assumption checks are detailed in the Appendix).
 
 ```{r}
 #| echo: false
@@ -272,7 +272,7 @@ visualise(t_dist) +
   shade_p_value(obs_stat = t, direction = "both")
 ```
 
-We constructed a 95% confidence interval which spans from $-\$39.53$ million to $-\$16.83$ million. So, we are 95% confident that, on average, movies that pass the Bechdel Test earn between \$16.83 million and \$39.53 million less in domestic gross than movies that fail the test. Because the confidence interval excludes zero, the confidence interval supports our conclusion from the *t*-test.
+We constructed a 95% confidence interval which spans from $-\$39.53$ million to $-\$16.83$ million. So, we are 95% confident that, on average, movies that pass the Bechdel Test earn between \$16.83 million and \$39.53 million less in domestic gross than movies that fail the test. Because the confidence interval excludes zero, the confidence interval supports our conclusion from the *t*-test, that movies passing the Bechdel Test earn significantly less on average in domestic gross than movies that fail the test.
 
 ```{r}
 #| echo: false
@@ -299,14 +299,14 @@ Our intention was to investigate if movies that passed the Bechdel Test earn a d
 These findings suggest that movies with better female representation under the Bechdel Test have not outperformed male-dominated films (that failed the Bechdel Test) in domestic gross. However, this result should not be interpreted as evidence that movies that pass the Bechdel Test automatically make less money, and not to persuade filmmakers to stop having women leads that have meaningful conversations unrelated to romance or men. 
 
 ## Limitations 
-There are a few limitations to consider when interpreting our results. First, our dataset only includes movies released up to 2013, so it does not capture the years from 2014-2026. As time goes on, it is clear that there are more popular movies with women leads, women directors, women producers, and movies that cater towards female audiences. Our data set is not representative of the current time, but rather a snapshot of 1970-2013. Our study also does not take into account that movie studios often allocate production and marketing budgets to male-led action blockbusters and franchises that are more likely to fail the Bechdel Test.
+There are a few limitations to consider when interpreting our results. In our data wrangling, we chose not to include the detailed Bechdel Test breakdown variable, which would have shown nuance in that films could have had a strong female lead that never spoke to another woman, or also that a movie just had a brief scene that passed without women empowerment being a big theme in the movie.
 
-Additionally, in our data wrangling, we chose not to include the detailed Bechdel Test breakdown variable, which would have shown nuance in that films could have had a strong female lead that never spoke to another woman, or also that a movie just had a brief scene that passed without women empowerment being a big theme in the movie.
+Secondly, our study focused on domestic gross, which measures total revenue rather than the net profit which is adjusted by cost of making the film, meaning a high-grossing film that fails the Bechdel Test could still be less profitable than a lower-budget film that passes. Furthermore, we did not take into account the variables for total worldwide profit of a movie, limiting our study to just the region of the US, and different conclusions could be explored for a world audience.
 
-Our study focused on domestic gross, which measures total revenue rather than the net profit which is adjusted by cost of making the film, meaning a high-grossing film that fails the Bechdel Test could still be less profitable than a lower-budget film that passes. Furthermore, we did not take into account the variables for total worldwide profit of a movie, limiting our study to just the region of the US, and different conclusions could be explored for a world audience.
+Lastly, our dataset only includes movies released up to 2013, so it does not capture the years from 2014-2026. As time goes on, it is clear that there are more popular movies with women leads, women directors, women producers, and movies that cater towards female audiences. Our data set is not representative of the current time, but rather a snapshot of 1970-2013. Our study also does not take into account that movie studios often allocate production and marketing budgets to male-led action blockbusters and franchises that are more likely to fail the Bechdel Test.
 
 ## Further Questions
-The next steps from our conclusion that movies that passed the Bechdel Test had a lesser average gross compared to movies that failed the test between 1970 and 2013 is an investigation of why this could be the case. Future analyses could incorporate the original dataset's production budget, to see if movie studios funnel more money into male-dominated franchises. The production budget can also be used to compare the net revenue, to see if films that pass the test are actually more profitable per dollar spent than higher budget movies that fail the test. @fig-scatter is a scatterplot showing the relationship between the inflation-adjusted production budget and domestic (US) inflation-adjusted gross for movies released between 1970-2013. While the passing and failing films cluster a lot below a \$100 million budget, movies that fail the Bechdel Test generally appear more frequently for budgets above \$100 million and gross more than \$500 million. This suggests that production budget may affect the outcome of our research because there could be a linear relationship between production budget and domestic gross. 
+The next steps from our conclusion might be an investigation of why movies that passed the Bechdel Test had a lesser average gross compared to movies that failed the test between 1970 and 2013. Future analyses could incorporate the original dataset's production budget, to see if a movie's production budget (in 2013 USD) has any relationship to domestic gross (in 2013 USD). @fig-scatter is a scatterplot showing the relationship between the inflation-adjusted production budget and domestic (US) inflation-adjusted gross for movies released between 1970-2013. While the passing and failing films cluster a lot below a \$100 million budget, movies that fail the Bechdel Test generally appear more frequently for budgets above \$100 million and gross more than \$500 million. This suggests that production budget affects a variable we used in our research because there could be a linear relationship between production budget and domestic gross. The production budget can also be used to compare the net revenue, to see if films that pass the test are actually more profitable per dollar spent than higher budget movies that fail the test, by subtracting the domestic gross by the production budget.
 
 ```{r}
 #| echo: false
