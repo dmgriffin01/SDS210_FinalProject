@@ -320,7 +320,7 @@ t_dist <- Bechdel_data |>
   assume(distribution = "t")
 ```
 
-The null distribution is a t-distribution with 1757 degrees of freedom. Our t-value is -4.87 and the p-value is 0.00000123. Because p =  0.00000123 is much less than $\alpha = 0.05$, we reject the null hypothesis. Therefore, we have evidence from the *t*-test that there is a statistically significant difference in the mean domestic (US) inflation-adjusted gross between movies that pass the Bechdel Test and movies that fail it between 1970 and 2013.
+The null distribution is a t-distribution with 1757 degrees of freedom. Our t-value is -4.87 and the p-value is 0.00000123. Because p =  0.00000123 is much less than $\alpha = 0.05$, we have evidence from the *t*-test that there is a statistically significant difference in the mean domestic (US) inflation-adjusted gross between movies that pass the Bechdel Test and movies that fail it between 1970 and 2013.
 
 ```{r}
 #| echo: false
@@ -347,7 +347,7 @@ visualise(t_dist) +
   shade_p_value(obs_stat = t, direction = "both")
 ```
 
-We constructed a 95% confidence interval for $\mu_{\text{pass}} - \mu_{\text{fail}}$, which spans from $-\$39.53$ million to $-\$16.83$ million. We are 95% confident that, on average, movies that pass the Bechdel Test earn between \$16.83 million and \$39.53 million less in domestic box office gross than movies that fail the test. Because this entire confidence interval is below the value of zero, the confidence interval supports our conclusion from the p-value of the *t*-test, that we reject the null hypothesis.
+We constructed a 95% confidence interval for $\mu_{\text{pass}} - \mu_{\text{fail}}$, which spans from $-\$39.53$ million to $-\$16.83$ million. We are 95% confident that, on average, movies that pass the Bechdel Test earn between \$16.83 million and \$39.53 million less in domestic box office gross than movies that fail the test. Because this entire confidence interval is below the value of zero, the confidence interval supports our conclusion from the *t*-test.
 
 ```{r}
 #| echo: false
@@ -369,7 +369,7 @@ ci_theoretical <- Bechdel_data |>
 # Discussion
 
 ## Conclusion
-Our intention was to investigate if movies that passed the Bechdel Test earn a different average domestic (US) gross product than movies that failed the test. Our initial hypothesis was that stronger female representation might appeal to a broader audience and cause greater sales. Contrary to our initial expectation, our analysis of 1,776 films released between 1970 and 2013 reveals the opposite. The mean gross for movies that passed the Bechdel Test (\$79.6 million) was less than that of movies that failed the Bechdel Test (\$107.8 million). Using a Welch's two-tailed Two-Sample *t*-test, we found strong statistical evidence that the difference in means is significant ($t = -4.87$, $df = 1757$, $p = 0.00000123$). We are 95% confident that the true average domestic gross for movies that pass the test is between \$16.8 million and \$39.5 million lower than that of movies that fail the test.
+Our intention was to investigate if movies that passed the Bechdel Test earn a different average domestic (US) gross product than movies that failed the test. Our initial hypothesis was that stronger female representation might appeal to a broader audience and cause greater sales. Contrary to our initial expectation, our analysis of 1,776 films released between 1970 and 2013 reveals the opposite. The mean gross for movies that passed the Bechdel Test (\$79.59 million) was less than that of movies that failed the Bechdel Test (\$107.77 million). Using a Welch's two-tailed Two-Sample *t*-test, we found strong statistical evidence that the difference in means is significant ($t = -4.87$, $df = 1757$, $p = 0.00000123$). We are 95% confident that the true average domestic gross for movies that pass the test is between \$16.83 million and \$39.53 million lower than that of movies that fail the test.
 
 These findings suggest that movies with better female representation under the Bechdel Test have not outperformed male-dominated films (that failed the Bechdel Test) in total domestic ticket sales. However, this result should not be interpreted as evidence that including women causes a movie to make less money. Our study is limited by not taking into account that movie studios often allocate production and marketing budgets to male-led action blockbusters and franchises that are more likely to fail the Bechdel Test.
 
