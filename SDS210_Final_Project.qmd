@@ -110,6 +110,9 @@ Was interested in seeing how the number of movies passing changed with the year
 #| echo: false
 #| label: fig-baryear
 #| fig-cap: "A bar plot representing the number of movies from each year and their Bechdel Test Status"
+#| column: page
+#| fig-width: 12
+#| fig-height: 6
 
 ggplot(
   data = Bechdel_data,
@@ -131,7 +134,7 @@ ggplot(
 ```
 
 
-For the next two figures was interested in the mean as a central tendancy and how/if the distribution would be noticibly different for sorted by PASS/FAIL
+For the next two figures was interested in the mean as a central tendency and how/if the distribution would be noticibly different for sorted by PASS/FAIL
 ```{r}
 #| echo: false
 #| label: fig-DomgrossHist
@@ -252,6 +255,7 @@ t_dist
 
 visualise(t_dist)
 ```
+This give us a null distrbution that is in the shape of a t-distribution with 1757 degrees of freedom.
 
 ### Finding Our P-value
 
@@ -310,6 +314,9 @@ visualize(bootstrapped_BectFail)
 
 This shows that both of the Bechdel Test Status produce a distribution of means that is normal. This indicates our assumption of normality is justified.
 
+### Equal Variance
+
+The two sample t-test also assumes the two groups have equal variance. If the variances of the PASS and FAIL groups are not equal, R will automatically adjust the degrees of freedom of the t-distribution. Since we have 1757 degrees of freedom in our t-distribution but we had 1776 observations, it indicates tha the variances of the two groups wasn't equal but R has already adjusted to fix the issue.
 
 
 # Appendix
