@@ -98,7 +98,11 @@ ggplot(
   labs(
     x = "Bechdel Test Result",
     y = "Domestic Gross (2013 USD)",
-  ) + theme_minimal()
+  ) + theme_minimal() + 
+  scale_y_continuous(
+    name = "Domestic Gross (2013 USD)",
+    labels = scales::label_number(scale = 1e-6, suffix = "M")
+  )
 ```
 
 Was interested in seeing how the number of movies passing changed with the year
