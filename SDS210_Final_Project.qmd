@@ -249,7 +249,7 @@ ggplot(
   )
 ```
 
-# Results
+# Results EDIT EDIT EDIT 
 
 ## Model Analysis For a Two Sample T-test
 We chose the Two Sample *t*-test because our explanatory variable is a binary categorical variable (`binary`) and our outcome variable is a numeric variable (`domgross_2013`), and our research question involves comparing a difference in means. While the strong right-skew of the distributions of domestic gross for both the failing and passing groups seen in @fig-boxplot may influence the sample means, our large sample sizes of 982 for movies that fail the Bechdel Test and 794 movies that pass the Bechdel Test (shown in @tbl-btest-summary) allow us to proceed with a Two Sample *t*-test. 
@@ -341,7 +341,6 @@ t_stats <- tibble(
 kable(t_stats)
 ```
 
-
 ### Creating the Null Distribution
 We are performing a two-sample *t*-test, so our null distribution will be a t-distribution. @fig-visual-t-dist shows when assuming the null hypothesis is true, our null distribution is a t-distribution with 1757 degrees of freedom. 
 
@@ -413,25 +412,60 @@ We set out to investigate whether movies that pass the Bechdel Test earn a diffe
 These findings suggest that movies with better female representation under the Bechdel Test have not outperformed male-dominated films (that failed the Bechdel Test) in total domestic ticket sales. However, this result should not be interpreted as evidence that including women causes a movie to make less money. Our study is limited by not taking into account that movie studios often allocate production and marketing budgets to male-led action blockbusters and franchises that are more likely to fail the Bechdel Test.
 
 ## Limitations 
-There are several limitations in our data and methodology to consider when interpreting our results. First, our dataset only includes movies released up to 2013, so it does not capture the last decade of released movies. As time goes on, it is clear that there are more popular movies with women leads, women directors, women producers, and movies that esepecially cater towards female viewers. Secondly, in our data wrangling, we chose not to include the detailed Bechdel Test breakdown variable, which would have shown nuance in that films could have had a strong female lead that never spoke to another woman, or also that a movie just had a brief scene that passed without women empowerment being a big theme in the movie. Finally,domestic gross measures total revenue rather than the return in revenue against the cost of making the film, meaning a high-grossing film that fails the Bechdel Test could still be less profitable than a lower-budget film that passes.
+There are several limitations in our data and methodology to consider when interpreting our results. First, our dataset only includes movies released up to 2013, so it does not capture the last decade of released movies. As time goes on, it is clear that there are more popular movies with women leads, women directors, women producers, and movies that esepecially cater towards female viewers. Secondly, in our data wrangling, we chose not to include the detailed Bechdel Test breakdown variable, which would have shown nuance in that films could have had a strong female lead that never spoke to another woman, or also that a movie just had a brief scene that passed without women empowerment being a big theme in the movie. Finally, domestic gross measures total revenue rather than the net profit which is adjusted by cost of making the film, meaning a high-grossing film that fails the Bechdel Test could still be less profitable than a lower-budget film that passes.
 
 ## Further Questions
-The next steps from our conclusion that movies that passed the Bechdel Test had a lesser average gross compared to movies that failed the test between 1970 and 2013 is an investigation of why this could be the case. Future analyses could incorporate the original dataset's production budget, to see if movie studios funnel more money into male-dominated franchises. The production budget can also be used to compare the return on investment, to see if films that pass the test are actually more profitable per dollar spent than higher budget movies that fail the test.
+The next steps from our conclusion that movies that passed the Bechdel Test had a lesser average gross compared to movies that failed the test between 1970 and 2013 is an investigation of why this could be the case. Future analyses could incorporate the original dataset's production budget, to see if movie studios funnel more money into male-dominated franchises. The production budget can also be used to compare the net revenue, to see if films that pass the test are actually more profitable per dollar spent than higher budget movies that fail the test.
 
+@fig-scatter is a scatterplot showing the relationship between the inflation-adjusted production budget and domesstic (US) inflation-adjusted gross for movies released between 1970-2013. While the passing an failing films cluster a lot below a \$100 million budget, movies that fail the Bechdel Test generally appear more frequently for budgets above \$100 million and gross more than \$500 million. This suggests that production budget may affect the outcome of our research because there could be a relationship between production budget and domestic gross. 
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| label: fig-scatter
+#| fig-cap: "Production Budget vs. Domestic Gross (2013 USD) by Bechdel Test Status"
+
+Bechdel_data <- read_sheet("https://docs.google.com/spreadsheets/d/12xXTpjqwY35HV5WcAZtIGxnLc8xmBD0hQPVZKR5njcY/edit?gid=1554984819#gid=1554984819")
+
+Bechdel_data <- Bechdel_data |>
+  select(year, title, binary, domgross_2013, budget_2013) |>
+  mutate(domgross_2013 = suppressWarnings(as.numeric(as.character(domgross_2013)))) |> 
+    mutate(budget_2013 = suppressWarnings(as.numeric(as.character(budget_2013)))) |> 
+  drop_na(year, title, binary, domgross_2013, budget_2013)
+
+library(scales)
+
+ggplot(data = Bechdel_data, aes(x = budget_2013, y = domgross_2013, color = binary)) +
+  geom_point(alpha = 0.35, size = 1.5) +
+  scale_x_continuous(labels = label_dollar(scale = 1e-6, suffix = "M")) +
+  scale_y_continuous(labels = label_dollar(scale = 1e-6, suffix = "M")) +
+  labs(
+    x = "Production Budget (2013 USD)",
+    y = "Domestic Gross (2013 USD)",
+    color = "Bechdel Test Result"
+  ) +
+  theme_minimal()
+```
 
 # Appendix
 
 ## Assumptions
-The three assumptions we make to complete a two-sample t-test are independance, normality, and equal varience. 
+To ensure the validity of our two-sample *t*-test, we evaluated three core assumptions: independence, normality, and equal variance.
 
 #### Independence
-We are looking at movies released in different years and their titles have been included in the data set. The most obvious violation of independence would be if a movie was included multiple times. There isn't any instances where a movie is repeated but there are multiple movies in the same franchise. This may be a small violation of independence but we are going to assume its not enough to cause a big difference because there are many other factors like directors that have more of an effect on the final movies.
+We are looking at movies released in different years and their titles have been included in the data set. The most obvious violation of independence would be if a movie was included multiple times. There are no instances where a movie is repeated but there are multiple movies in the same franchise. This may be a small violation of independence because franchise installments may share audeinces, directors, or studios, but given our large sample size of 1.776 over four decades, we assume this possible overlap does not meaningfully affect our results and that we pass the independence assumption. 
 
 #### Normality
-
-To check for normality, we can look at the bootstrap distribution of the means for the two groups to see if the means are normally distributed.
+Although the raw distributions of domestic gross for both passing and failing films are heavily right-skewed (@fig-boxplot), the Central Limit Theorem tells us that the sampling distribution of the sample mean approaches normality when sample sizes are sufficiently large (failing movies = 982, passing movies = 794). To verify this directly, we generated bootstrap distributions of the sample means using 1,000 resamples for each group, shown in @fig-normality-1 and @fig-normality-2. Both bootstrap histograms appear unimodal, symmetric, and bell-shaped, confirming that our assumption of normality for the difference in means is justified.   
 
 ```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| label: fig-normality-1
+#| fig-cap: "Bootstrapped Distribution of Mean Domestic Gross for Movies That Passed the Bechdel Test"
+
 set.seed(12)
 BectPass <- Bechdel_data |>
   filter(binary == "PASS")
@@ -442,11 +476,15 @@ bootstrapped_BectPass <-BectPass |>
   calculate(stat="mean")
 
 visualize(bootstrapped_BectPass)
-
-
 ```
 
 ```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| label: fig-normality-2
+#| fig-cap: "Bootstrapped Distribution of Mean Domestic Gross for Movies That Failed the Bechdel Test"
+
 set.seed(12)
 
 BectFail <- Bechdel_data |>
@@ -461,12 +499,6 @@ bootstrapped_BectFail <-BectFail |>
 visualize(bootstrapped_BectFail) 
 ```
 
-This shows that both of the Bechdel Test Status produce a distribution of means that is normal. This indicates our assumption of normality is justified.
-
 #### Equal Variance
 
-The two sample t-test also assumes the two groups have equal variance. If the variances of the PASS and FAIL groups are not equal, R will automatically adjust the degrees of freedom of the t-distribution. Since we have 1757 degrees of freedom in our t-distribution but we had 1776 observations, it indicates that the variances of the two groups wasn't equal but R has already adjusted to fix the issue.
-
-
-
-# Bibliography
+The two sample t-test also assumes the two groups have equal variance. If the variances of the PASS and FAIL groups are not equal, R automatically applies Welch's two-sample t-test, which does not assume equal variances and adjusts the degrees of freedom appropriately. Since we have 1757 degrees of freedom in our t-distribution but we had 1776 observations, it indicates that the variances of the two groups wasn't equal but R has already adjusted to fix the issue.
