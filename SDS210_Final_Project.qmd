@@ -279,10 +279,12 @@ Our p-value is 0.00000123 which means our t-statistic is extremely unlikely if o
 
 While our p-value is very small and falls within the rejection region, we need to check some assumptions associated with the two sample t-test before concluding that we can reject the null hypothesis.
 
-### Independence
+### Assumptions
+The three assumptions we make to complete a two-sample t-test are independance, normality, and equal varience. 
+#### Independence
 We are looking at movies released in different years and their titles have been included in the data set. The most obvious violation of independence would be if a movie was included multiple times. There isn't any instances where a movie is repeated but there are multiple movies in the same franchise. This may be a small violation of independence but we are going to assume its not enough to cause a big difference because there are many other factors like directors that have more of an effect on the final movies.
 
-### Normality
+#### Normality
 
 To check for normality, we can look at the bootstrap distribution of the means for the two groups o see if the means are normally distributed.
 
@@ -318,9 +320,12 @@ visualize(bootstrapped_BectFail)
 
 This shows that both of the Bechdel Test Status produce a distribution of means that is normal. This indicates our assumption of normality is justified.
 
-### Equal Variance
+#### Equal Variance
 
-The two sample t-test also assumes the two groups have equal variance. If the variances of the PASS and FAIL groups are not equal, R will automatically adjust the degrees of freedom of the t-distribution. Since we have 1757 degrees of freedom in our t-distribution but we had 1776 observations, it indicates tha the variances of the two groups wasn't equal but R has already adjusted to fix the issue.
+The two sample t-test also assumes the two groups have equal variance. If the variances of the PASS and FAIL groups are not equal, R will automatically adjust the degrees of freedom of the t-distribution. Since we have 1757 degrees of freedom in our t-distribution but we had 1776 observations, it indicates that the variances of the two groups wasn't equal but R has already adjusted to fix the issue.
+
+### Conclusion
+
 
 
 # Appendix
